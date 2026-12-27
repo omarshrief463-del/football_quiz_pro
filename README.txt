@@ -1,3 +1,6 @@
+
+
+الإصدار 21.2.7: توحيد شاشة الإنجازات وإضافة مؤشرات تقدم فعلية للإنجازات الموثقة وتحسين سجل مسيرة اللاعب بالتواريخ.
 Football Quiz Pro 21.2.6 — MOBILE RELEASE HISTORY FIX
 
 FIX: Release history cards now use the full available width on mobile instead of collapsing into a narrow grid column.
@@ -494,3 +497,6 @@ Football Quiz Pro 18.3.0 — Google OAuth setup
 7. Restart/redeploy the server after setting environment variables. The Google button returns a clear setup error until all four variables are configured.
 
 Google OAuth uses authorization-code flow with PKCE and a one-time state value. Google verified email is required. When a verified Google email matches an existing Football Quiz Pro account, the Google identity is linked to that account so existing progress and purchases remain associated with the same user ID. No existing password is overwritten.
+
+
+تحديث 21.2.8: تحسين ثبات تخطيط الهاتف ومنع تمدد عناصر الشبكات أفقياً، وتحسين التنقل إلى المراحل وغرف الأصدقاء مع إخفاء اللوحات غير المرتبطة.

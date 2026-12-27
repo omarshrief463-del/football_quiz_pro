@@ -1,6 +1,6 @@
 {
   "name": "football-quiz-pro",
-  "version": "21.2.6",
+  "version": "21.2.8",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Football Quiz Pro 21.2.6: mobile release history layout and version alignment fix",
+  "description": "Football Quiz Pro 21.2.8: verified career progress and achievements dashboard",
   "dependencies": {
     "pg": "^8.16.3"
   }
