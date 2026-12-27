@@ -1,3 +1,10 @@
+Football Quiz Pro 21.2.6 — MOBILE RELEASE HISTORY FIX
+
+FIX: Release history cards now use the full available width on mobile instead of collapsing into a narrow grid column.
+FIX: Aligned the visible footer, in-app changelog, manual update checker, Service Worker asset URL, and API health version to 21.2.6.
+CACHE: Advanced the Service Worker shell cache to fqp-shell-v77.
+SAFE: Existing accounts, progress, question banks, rooms, payments, Paymob, AdSense, and database settings retained.
+
 Football Quiz Pro 21.2.4 — REMOVE 1V1 DUEL MODE AND CACHE FIX
 
 NEW: Added weekly (rolling 7-day), monthly (rolling 30-day), and all-time leaderboard periods.

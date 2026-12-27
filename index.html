@@ -475,6 +475,12 @@ body{scroll-padding-bottom:100px}
 <style id="fqp-player-hero-style">
 .fqp-player-hero{display:flex;align-items:center;gap:12px;margin:-3px 0 0;padding:13px 15px;border:1px solid #2e5368;border-radius:16px;background:linear-gradient(110deg,#10283a,#14243b 65%,#173b42);box-shadow:0 8px 22px #0003}.fqp-player-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:13px;background:#43d9ca20;border:1px solid #43d9ca55;font-size:23px}.fqp-player-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.fqp-player-copy small{color:#8edbd5;font-size:10px}.fqp-player-copy strong{color:#f4f7fc;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fqp-player-copy span{color:#aebbd4;font-size:10px}.fqp-player-copy span b{color:#f4c66d}.fqp-player-tag{margin-inline-start:auto;padding:7px 9px;border-radius:9px;background:#ffffff0b;border:1px solid #ffffff16;color:#b9c9dc;font-size:10px;white-space:nowrap}@media(max-width:420px){.fqp-player-hero{padding:11px 12px}.fqp-player-tag{font-size:9px;padding:6px 7px}.fqp-player-copy strong{font-size:13px}}
 </style>
+<style id="fqp-release-mobile-fix">
+.fqp-release-list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0}
+.fqp-release-list>.admin-note{grid-column:1/-1;width:100%;max-width:none;min-width:0;overflow-wrap:anywhere}
+.fqp-release-list ul{padding-inline-start:22px;max-width:100%}
+.fqp-release-list li{line-height:1.85;overflow-wrap:anywhere}
+</style>
 </head>
 <body><main class="app">
 <header class="top"><div class="brand"><img class="brand-mark" src="logo.svg?v=21.0.3" alt="Football Quiz Pro" style="border-radius:22%"><span>FOOTBALL <b>QUIZ PRO</b><small class="brand-ar">تحدي كرة القدم</small></span></div><div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 الصوت يعمل</button></div></header>
@@ -559,7 +565,7 @@ body{scroll-padding-bottom:100px}
 <button class="btn hidden" id="next">السؤال التالي ←</button>
 </section>
 <section id="result" class="card hidden result"><div class="big" id="resultEmoji">🏆</div><h2 id="resultTitle">أحسنت!</h2><p id="resultText" class="muted"></p><div class="stats"><div class="stat"><strong id="roundCorrect">0</strong><small>إجابات صحيحة</small></div><div class="stat"><strong id="roundPoints">0</strong><small>نقطة</small></div><div class="stat"><strong id="roundPercent">0%</strong><small>الدقة</small></div></div><button class="btn" id="shareResult" type="button" style="margin-inline-end:8px">شارك نتيجتك</button><button class="btn" id="backHome">العودة للرئيسية</button></section>
-<div class="foot">Football Quiz Pro v21.2.4 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
+<div class="foot">Football Quiz Pro v21.2.6 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
 <div id="consentBanner" class="consent-banner hidden"><span>نحفظ تقدمك على هذا الجهاز، وعند تسجيل الدخول تتم مزامنته مع الخادم. لا يظهر اسمك في الترتيب العام إلا إذا فعّلت المشاركة بنفسك.</span><button class="btn" id="acceptConsent">موافق</button></div></main>
 <script>
 const BANK = [
@@ -964,7 +970,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     const notice=document.getElementById('fqpUpdateNotice');
     const showNotice=()=>notice?.classList.add('show');
     const hideNotice=()=>notice?.classList.remove('show');
-    const APP_UI_VERSION='21.2.4';
+    const APP_UI_VERSION='21.2.6';
     let registration=null, refreshing=false;
     const updateButton=document.getElementById('fqpManualUpdateBtn');
     const setUpdateStatus=(message)=>{
@@ -987,7 +993,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     });
     const activateUpdate=async()=>{
       if(!registration)registration=await navigator.serviceWorker.getRegistration();
-      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=21.2.4',{updateViaCache:'none'});
+      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=21.2.6',{updateViaCache:'none'});
       await registration.update();
       if(registration.installing)await waitForWorker(registration.installing);
       const waiting=registration.waiting;
@@ -1022,7 +1028,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     };
     updateButton?.addEventListener('click',()=>window.fqpManualUpdateCheck());
     try{
-      registration=await navigator.serviceWorker.register('./sw.js?build=21.2.4',{updateViaCache:'none'});
+      registration=await navigator.serviceWorker.register('./sw.js?build=21.2.6',{updateViaCache:'none'});
       if(registration.waiting && navigator.serviceWorker.controller) showNotice();
       registration.addEventListener('updatefound',()=>{
         const worker=registration.installing;
@@ -1239,14 +1245,19 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const showNotes=()=>{
   if(!panel)return;
   const releases=[
+    {version:'21.2.6',date:'تحسينات الواجهة',tag:'UI FIX',title:'ضبط عرض التحديثات وتوحيد رقم الإصدار',items:[
+      'إصلاح بطاقة سجل التحديثات لتظهر بعرض كامل على الهاتف بدل انكماشها في عمود ضيق.',
+      'توحيد رقم الإصدار الظاهر في التذييل وسجل التحديثات وفاحص التحديث وواجهة الخادم.',
+      'تحديث ملفات التخزين المؤقت للمتصفح لتسهيل وصول النسخة الجديدة.',
+      'الحفاظ على الحسابات والتقدم وغرف الأصدقاء والأسئلة وإعدادات Paymob وAdSense.'
+    ]},
     {version:'21.2.4',date:'إزالة نهائية',tag:'FIX',title:'حذف مواجهة 1 ضد 1 وتحديث ملفات القائمة',items:[
       'إزالة زر مواجهة 1 ضد 1 من القائمة الرئيسية نهائيًا.',
       'نقل ملف القائمة إلى اسم جديد لمنع المتصفح من تحميل النسخة القديمة المخزنة.',
-      'الإبقاء على غرف الأصدقاء وبطولة الأسبوع وضربات الترجيح وباقي أوضاع اللعب.',
-      'تحديث رقم الإصدار إلى 21.2.4 دون المساس بالحسابات أو التقدم أو إعدادات الدفع والإعلانات.'
+      'الإبقاء على غرف الأصدقاء وبطولة الأسبوع وضربات الترجيح وباقي أوضاع اللعب.'
     ]}
   ];
-  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 21.2.4</span></div><div class="admin-grid" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
+  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 21.2.6</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
   panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   document.getElementById('fqpCloseChangelog')?.addEventListener('click',()=>panel.classList.add('hidden'));
  };
@@ -1313,7 +1324,7 @@ document.getElementById('shareResult').addEventListener('click',async e=>{
   catch(err){ if(err.name!=='AbortError') b.textContent='تعذرت المشاركة'; }
 });
 </script>
-<script src="v17.js?v=21.2.4"></script>
+<script src="v17.js?v=21.2.6"></script>
 
 <script>
 // v18.2.0 · Purchase history and account wallet visibility.
