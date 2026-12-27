@@ -6,7 +6,7 @@
 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<meta name="description" content="العب Football Quiz Pro مجانًا: اختبر معلوماتك في كرة القدم عبر 500 سؤال متنوع و20 مرحلة، وتحديات يومية وضربات ترجيح وغرف أصدقاء.">
+<meta name="description" content="العب Football Quiz Pro مجانًا: اختبر معلوماتك الكروية عبر 500 سؤال و20 مرحلة، ومركز لاعب متطور ومواسم وغرف أصدقاء وبطولات خاصة.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://football-quiz-pro.bonto.page/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
@@ -542,9 +542,29 @@ body{scroll-padding-bottom:100px}
   </div>
 </section>
 
+<style id="fqp-22-command-center-style">
+.fqp-command-center{margin:18px 0;padding:18px;border:1px solid #40547d;border-radius:22px;background:linear-gradient(135deg,#172744 0%,#14233d 58%,#173b4a 100%);box-shadow:0 16px 42px #0005;overflow:hidden}
+.fqp-command-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.fqp-command-head h2{margin:0;font-size:19px}.fqp-command-head small{color:#a9bad8}
+.fqp-command-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.fqp-command-tile{min-width:0;padding:12px;border:1px solid #ffffff1b;border-radius:15px;background:#ffffff09}.fqp-command-tile b{display:block;font-size:22px;color:#70f0df}.fqp-command-tile span{font-size:11px;color:#bac8e2}
+.fqp-season-mini{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px;border-radius:16px;border:1px solid #e6c36a55;background:linear-gradient(110deg,#3b3150,#202b49)}.fqp-season-mini-copy{min-width:0}.fqp-season-mini-copy b{display:block;color:#ffda85}.fqp-season-mini-copy p{margin:4px 0 0;color:#c2cce0;font-size:12px;line-height:1.7}.fqp-season-mini button{flex:none;padding:10px 12px;border-radius:11px;background:#f1c96f;color:#252033;font-weight:900}
+.fqp-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.fqp-mode-card{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:right;padding:13px;border-radius:15px;border:1px solid #34466d;background:linear-gradient(145deg,#172541,#111b31);color:#f5f7ff}.fqp-mode-card span{font-size:23px}.fqp-mode-card b{font-size:12px}.fqp-mode-card small{font-size:10px;color:#aab8d5;line-height:1.5}
+.fqp-category-tools{display:flex;gap:9px;align-items:center;margin:12px 0}.fqp-category-tools input{width:100%;min-width:0;padding:12px 14px;border:1px solid #34466d;border-radius:13px;background:#111a2d;color:#fff;font:inherit;outline:none}.fqp-category-tools input:focus{border-color:#48e0cf;box-shadow:0 0 0 3px #48e0cf20}.fqp-empty-search{grid-column:1/-1;padding:16px;text-align:center;border:1px dashed #46577c;border-radius:14px;color:#aab8d5}
+@media(max-width:520px){.fqp-command-center{padding:14px}.fqp-command-grid{gap:7px}.fqp-command-tile{padding:10px 8px}.fqp-command-tile b{font-size:19px}.fqp-command-tile span{font-size:10px}.fqp-mode-grid{gap:7px}.fqp-mode-card{padding:10px 9px}.fqp-mode-card b{font-size:11px}.fqp-season-mini{align-items:flex-start}.fqp-season-mini button{padding:9px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.fqp-command-center,.fqp-mode-card{animation:none!important;transition:none!important}}
+</style>
+<section class="fqp-command-center" aria-label="مركز التحكم الرئيسي">
+ <div class="fqp-command-head"><h2>🎮 مركز اللاعب</h2><small>ملخص رحلتك في مكان واحد</small></div>
+ <div class="fqp-command-grid"><div class="fqp-command-tile"><b id="fqpCmdStage">1 / 20</b><span>المرحلة الحالية</span></div><div class="fqp-command-tile"><b id="fqpCmdAccuracy">0%</b><span>دقة إجاباتك</span></div><div class="fqp-command-tile"><b id="fqpCmdRounds">0</b><span>جولاتك المكتملة</span></div></div>
+ <div class="fqp-season-mini"><div class="fqp-season-mini-copy"><b>🏆 موسم الأساطير</b><p id="fqpSeasonMiniText">سجّل الدخول واعرف نقاطك وترتيبك في الموسم الحالي.</p></div><button id="fqpSeasonMiniBtn" type="button">عرض الموسم</button></div>
+</section>
+<div class="fqp-mode-grid" aria-label="أوضاع اللعب السريعة">
+ <button class="fqp-mode-card" type="button" data-go="secureRoundBtn"><span>🛡️</span><b>جولة موثقة</b><small>نتائج محفوظة على الحساب</small></button>
+ <button class="fqp-mode-card" type="button" data-go="friendRoomsBtn"><span>👥</span><b>غرف الأصدقاء</b><small>نافس أصحابك مباشرة</small></button>
+ <button class="fqp-mode-card" type="button" data-go="tournamentsBtn"><span>🏆</span><b>بطولات خاصة</b><small>منافسات خروج المغلوب</small></button>
+</div>
 <div class="fqp-ad-wrap" id="adHomeWrap" aria-label="مساحة إعلانية"><div class="fqp-ad-label">إعلان</div><div class="fqp-ad" data-ad-slot-key="home"></div></div>
 <div class="fqp-ad-wrap" id="adStagesWrap" aria-label="مساحة إعلانية"><div class="fqp-ad-label">إعلان</div><div class="fqp-ad" data-ad-slot-key="stages"></div></div>
-<h2>رحلة البطولات · اختر مرحلتك</h2><div id="stages"></div><h2>العب على مزاجك · التصنيفات</h2><div class="categories" id="categories"></div>
+<h2>رحلة البطولات · اختر مرحلتك</h2><div id="stages"></div><h2>العب على مزاجك · التصنيفات</h2><div class="fqp-category-tools"><input id="fqpCategorySearch" type="search" placeholder="ابحث عن نادي أو بطولة أو تصنيف..." aria-label="ابحث في تصنيفات الأسئلة"></div><div class="categories" id="categories"></div>
 <div class="toolbar" aria-label="قائمة حسابي">
 <div class="account-menu-head"><div><span class="account-menu-kicker">مساحتك الشخصية</span><h3>مركز اللاعب</h3><p>اختصاراتك ومتابعة تقدمك في مكان واحد.</p></div><span class="account-menu-mark">⚽</span></div>
 <label class="account-menu-search"><span aria-hidden="true">⌕</span><input id="accountMenuSearch" type="search" placeholder="ابحث عن غرفة، إنجاز، إعداد..." autocomplete="off" aria-label="ابحث في قائمة اللاعب"><kbd>بحث</kbd></label>
@@ -588,7 +608,7 @@ body{scroll-padding-bottom:100px}
 <button class="btn hidden" id="next">السؤال التالي ←</button>
 </section>
 <section id="result" class="card hidden result"><div class="big" id="resultEmoji">🏆</div><h2 id="resultTitle">أحسنت!</h2><p id="resultText" class="muted"></p><div class="stats"><div class="stat"><strong id="roundCorrect">0</strong><small>إجابات صحيحة</small></div><div class="stat"><strong id="roundPoints">0</strong><small>نقطة</small></div><div class="stat"><strong id="roundPercent">0%</strong><small>الدقة</small></div></div><button class="btn" id="shareResult" type="button" style="margin-inline-end:8px">شارك نتيجتك</button><button class="btn" id="backHome">العودة للرئيسية</button></section>
-<div class="foot">Football Quiz Pro v21.3.4 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
+<div class="foot">Football Quiz Pro v22.0.0 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
 <div id="consentBanner" class="consent-banner hidden"><span>نحفظ تقدمك على هذا الجهاز، وعند تسجيل الدخول تتم مزامنته مع الخادم. لا يظهر اسمك في الترتيب العام إلا إذا فعّلت المشاركة بنفسك.</span><button class="btn" id="acceptConsent">موافق</button></div></main>
 <script>
 const BANK = [
@@ -777,6 +797,10 @@ function renderHome(){let d=load();$("totalPlayed").textContent=d.played;$("tota
 const xp=Math.max(0,Number(d.played)||0)*10+Math.max(0,Number(d.correct)||0)*5;
 const level=Math.floor(xp/100)+1,levelXp=xp%100,accuracy=d.played?Math.round((Number(d.correct)||0)/Number(d.played)*100):0,streak=Math.max(0,Number(d.streak)||0);
 if($("fqpLevel"))$("fqpLevel").textContent=level;
+if($("fqpCmdStage"))$("fqpCmdStage").textContent=`${Math.min(20,Math.max(1,Number(d.unlockedStage)||1))} / 20`;
+if($("fqpCmdAccuracy"))$("fqpCmdAccuracy").textContent=accuracy+"%";
+if($("fqpCmdRounds"))$("fqpCmdRounds").textContent=Number(d.played)||0;
+if($("quickStart"))$("quickStart").innerHTML=`واصل من المرحلة ${Math.min(20,Math.max(1,Number(d.unlockedStage)||1))} <span aria-hidden="true">←</span>`;
 if($("fqp-player-name"))$("fqp-player-name").textContent=accountUser?.displayName||accountUser?.name||"لاعب الكرة";
 if($("fqp-player-level"))$("fqp-player-level").textContent=level;
 if($("fqpLevelBar"))$("fqpLevelBar").style.width=levelXp+"%";
@@ -800,7 +824,17 @@ const groups=[{name:"دوري التأسيس",sub:"المراحل 1–4 · تع�
 const completed=Math.max(0,d.unlockedStage-1);const groupHtml=groups.map(g=>{let done=Math.max(0,Math.min(g.to,completed)-g.from+1),pct=done/4*100;let cards=stageNames.slice(g.from-1,g.to).map((n,j)=>{let num=g.from+j,locked=num>d.unlockedStage;return `<button class="cat ${locked?'':'active'}" data-stage="${num}" ${locked?'disabled':''} style="${locked?'opacity:.42;cursor:not-allowed':''}"><span class="emoji">${locked?'🔒':stageIcons[num-1]}</span><span><b>${num}. ${n}</b><small>${locked?'مقفولة · افتحها بالنجاح في السابقة':`25 سؤالاً · ${num<=4?'مستوى تأسيسي':num<=8?'مستوى متوسط':num<=12?'مستوى متقدم':num<=16?'مستوى خبير':'مستوى أسطوري'}`}</small></span></button>`;}).join("");return `<div class="stage-group"><div class="stage-group-head"><b>${g.name}</b><small>${done}/4 مراحل مفتوحة</small></div><div class="stage-progress"><span style="width:${pct}%"></span></div><div class="categories">${cards}</div><div class="muted" style="font-size:11px;margin:9px 3px 0">${g.sub}</div></div>`;}).join("");$("stages").innerHTML=groupHtml;
 document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>startStage(+b.dataset.stage));
 const extraCats=[...new Set(BANK.map(q=>q.c).filter(c=>!CATS.some(x=>x[0]===c)))].map(c=>[c,"🆕","أسئلة إضافية"]);const allCats=[...CATS,...extraCats];$("categories").innerHTML=allCats.map(([n,e,s])=>`<button class="cat" data-cat="${escHtml(n)}"><span class="emoji">${e}</span><span><b>${escHtml(n)}</b><small>${s} · ${BANK.filter(q=>q.c===n).length} سؤال</small></span></button>`).join("");
-document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start(b.dataset.cat));}
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start(b.dataset.cat));
+const catSearch=$("fqpCategorySearch");if(catSearch){const apply=()=>{const q=catSearch.value.trim().toLocaleLowerCase("ar");let shown=0;document.querySelectorAll("#categories [data-cat]").forEach(b=>{const match=!q||b.textContent.toLocaleLowerCase("ar").includes(q);b.hidden=!match;if(match)shown++;});let empty=$("fqpCategoryEmpty");if(!shown){if(!empty){empty=document.createElement("div");empty.id="fqpCategoryEmpty";empty.className="fqp-empty-search";$("categories").append(empty);}empty.textContent="مفيش تصنيف مطابق لبحثك. جرّب كلمة تانية.";}else empty?.remove();};catSearch.oninput=apply;apply();}
+$("fqpSeasonMiniBtn")?.addEventListener("click",()=>$("careerBtn")?.click());
+}
+async function refreshSeasonMini(){
+ const el=$("fqpSeasonMiniText");if(!el)return;
+ if(!accountUser){el.textContent="سجّل الدخول واعرف نقاطك وترتيبك في الموسم الحالي.";return;}
+ el.textContent="جارٍ تحديث ترتيب الموسم من نتائجك الموثقة...";
+ try{const data=await apiCall("/api/career"),season=data.season||{};const rank=season.rank?`مركزك ${season.rank} من ${season.participants}`:"اسمك غير ظاهر في الترتيب أو لم تسجل جولة هذا الأسبوع";el.textContent=`${Number(season.points)||0} نقطة · ${Number(season.rounds)||0} جولة موثقة · ${rank}.`;
+ }catch(e){el.textContent="تعذر تحديث بيانات الموسم الآن. افتح مسيرتك الكروية للمحاولة مرة أخرى.";}
+}
 async function startSecureRound(){
  if(!accountUser){$("notice").textContent="سجّل الدخول أولاً لبدء الجولة الموثقة.";document.getElementById("accountBtn")?.click();return;}
  try{
@@ -877,7 +911,7 @@ const earned=i===q.k?q.d*10:0;d.points+=earned;d.dailyStats.points+=earned;save(
 function next(){if(secureMode){playSound("next");nextSecure();return;}if(index<questions.length-1){playSound("next");index++;showQuestion();}else finish();}
 function finish(){clearInterval(timer);let d=load();d.best=Math.max(d.best,score);if(mode==="blitz"){d.bestBlitz=Math.max(Number(d.bestBlitz)||0,correct);d.blitzRounds=(Number(d.blitzRounds)||0)+1;}let unlockedNow=false;if(currentStage){d.bestStage=Math.max(d.bestStage,currentStage);if(correct>=Math.ceil(questions.length*0.7)&&currentStage<20&&d.unlockedStage<=currentStage){d.unlockedStage=currentStage+1;unlockedNow=true;}}if(mode==="daily")d.daily=[new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,"0"),String(new Date().getDate()).padStart(2,"0")].join("-");save(d);playSound(unlockedNow?"unlock":"finish");$("game").classList.add("hidden");$("result").classList.remove("hidden");$("resultEmoji").textContent=correct>=8?"🏆":correct>=5?"🥈":"⚽";$("resultTitle").textContent=mode==="blitz"?(correct>=8?"سرعة أسطورية!":correct>=5?"أداء سريع ممتاز!":"حاول تكسر رقمك!"):correct>=8?"أسطورة حقيقية!":correct>=5?"أداء ممتاز!":"استمر في التدريب!";$("resultText").textContent=mode==="blitz"?`أنهيت تحدي السرعة: ${correct} من 10 إجابات صحيحة. أفضل نتيجة لك: ${Math.max(Number(d.bestBlitz)||0,correct)} / 10.`:`أنهيت الجولة وأجبت ${correct} من ${questions.length} إجابة صحيحة.${unlockedNow?" مبروك! فتحت المرحلة التالية 🔓":currentStage&&correct<Math.ceil(questions.length*0.7)?` تحتاج ${Math.ceil(questions.length*0.7)} إجابات صحيحة على الأقل لفتح المرحلة التالية.`:""}`;$("roundCorrect").textContent=correct;$("roundPoints").textContent=score;$("roundPercent").textContent=Math.round(correct/questions.length*100)+"%";$("hintBtn").disabled=false;renderHome();}
 $("hintBtn").onclick=async()=>{if(mode==="blitz"||secureMode||answered||hintUsed)return;let d=load();try{if(accountUser){const r=await apiCall("/api/economy/use-hint",{method:"POST",body:"{}"});d.hints=Math.max(0,Number(r.wallet?.hints)||0);d.coins=Math.max(0,Number(r.wallet?.coins)||0);}else if((Number(d.hints)||0)>0){d.hints--;}else{$("feedback").textContent="ما عندكش مساعدات. تقدر تشتري من المتجر.";return;}let q=questions[index],wrong=[...document.querySelectorAll(".answer")].filter(b=>+b.dataset.i!==q.k&&!b.disabled);wrong.sort(()=>Math.random()-.5).slice(0,2).forEach(b=>{b.disabled=true;b.style.opacity=".22";b.textContent="تم استبعاد الاختيار";});save(d);hintUsed=true;$("hintBtn").textContent=`💡 مساعدة (${d.hints})`;$("feedback").textContent="تم استبعاد اختيارين خاطئين!";}catch(e){$("feedback").textContent=e.message||"تعذر استخدام المساعدة حالياً.";}};
-$("quickStart").onclick=()=>startStage(1);$("dailyBtn").onclick=()=>start("الكل",true);$("blitzStart")?.addEventListener("click",()=>start("الكل",false,null,true));$("next").onclick=next;$("quit").onclick=async()=>{clearInterval(timer);const abandonedId=secureMode?secureAttemptId:null;secureMode=false;secureAttemptId=null;secureQuestion=null;secureBusy=false;if(abandonedId&&accountUser){apiCall("/api/secure-round/abandon",{method:"POST",body:JSON.stringify({attemptId:abandonedId})}).catch(()=>{});}$("hintBtn").disabled=false;$("next").disabled=false;$("game").classList.add("hidden");$("home").classList.remove("hidden");};$("backHome").onclick=()=>{$("result").classList.add("hidden");$("home").classList.remove("hidden");renderHome();};
+$("quickStart").onclick=()=>startStage(Math.min(20,Math.max(1,Number(load().unlockedStage)||1)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.go)?.click()));$("dailyBtn").onclick=()=>start("الكل",true);$("blitzStart")?.addEventListener("click",()=>start("الكل",false,null,true));$("next").onclick=next;$("quit").onclick=async()=>{clearInterval(timer);const abandonedId=secureMode?secureAttemptId:null;secureMode=false;secureAttemptId=null;secureQuestion=null;secureBusy=false;if(abandonedId&&accountUser){apiCall("/api/secure-round/abandon",{method:"POST",body:JSON.stringify({attemptId:abandonedId})}).catch(()=>{});}$("hintBtn").disabled=false;$("next").disabled=false;$("game").classList.add("hidden");$("home").classList.remove("hidden");};$("backHome").onclick=()=>{$("result").classList.add("hidden");$("home").classList.remove("hidden");renderHome();};
 $("statsBtn").onclick=()=>{let d=load(),p=d.played?Math.round(d.correct/d.played*100):0;$("statsPanel").classList.toggle("hidden");$("statsPanel").innerHTML=`<b>إحصائياتك</b><p>إجمالي النقاط: ${d.points}</p><p>دقة الإجابات: ${p}%</p><p>أسئلة تمت الإجابة عنها: ${d.played}</p><p>إجمالي بنك الأسئلة: ${BANK.length} سؤال · 20 مرحلة · 7 تصنيفات</p>`;};
 $("resetBtn").onclick=()=>{if(confirm("متأكد إنك عايز تمسح كل تقدمك؟")){save({seen:[],played:0,correct:0,best:0,points:0,daily:"",unlockedStage:1,bestStage:0,wrong:[],stars:{},coins:0,hints:0,dailyReward:"",streak:0,lastVisit:"",bestBlitz:0,blitzRounds:0});renderHome();$("statsPanel").classList.add("hidden");$("notice").textContent="تمت إعادة ضبط التقدم.";}};const uniqueTexts=new Set(BANK.map(q=>q.q)); if(uniqueTexts.size!==BANK.length) console.warn("يوجد سؤال مكرر في بنك الأسئلة"); if(BANK.length!==500) console.warn("عدد الأسئلة ليس 500 كما هو مخطط"); if(BANK.some(q=>!q.a||q.a.length!==4||q.k<0||q.k>3)) console.warn("يوجد سؤال بإعدادات إجابة غير مكتملة");
 if($("soundToggle"))$("soundToggle").onclick=toggleSound;if($("gameSoundToggle"))$("gameSoundToggle").onclick=toggleSound;syncSoundButtons();
@@ -993,7 +1027,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     const notice=document.getElementById('fqpUpdateNotice');
     const showNotice=()=>notice?.classList.add('show');
     const hideNotice=()=>notice?.classList.remove('show');
-    const APP_UI_VERSION='21.3.4';
+    const APP_UI_VERSION='22.0.0';
     let registration=null, refreshing=false;
     const updateButton=document.getElementById('fqpManualUpdateBtn');
     const setUpdateStatus=(message)=>{
@@ -1016,7 +1050,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     });
     const activateUpdate=async()=>{
       if(!registration)registration=await navigator.serviceWorker.getRegistration();
-      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=21.3.4',{updateViaCache:'none'});
+      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=22.0.0',{updateViaCache:'none'});
       await registration.update();
       if(registration.installing)await waitForWorker(registration.installing);
       const waiting=registration.waiting;
@@ -1051,7 +1085,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     };
     updateButton?.addEventListener('click',()=>window.fqpManualUpdateCheck());
     try{
-      registration=await navigator.serviceWorker.register('./sw.js?build=21.3.4',{updateViaCache:'none'});
+      registration=await navigator.serviceWorker.register('./sw.js?build=22.0.0',{updateViaCache:'none'});
       if(registration.waiting && navigator.serviceWorker.controller) showNotice();
       registration.addEventListener('updatefound',()=>{
         const worker=registration.installing;
@@ -1124,7 +1158,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const mergeProgress=(remote,local)=>{const a=remote&&typeof remote==='object'?remote:{},b=local&&typeof local==='object'?local:{};return {...a,...b,seen:[...new Set([...(Array.isArray(a.seen)?a.seen:[]),...(Array.isArray(b.seen)?b.seen:[])])],played:Math.max(Number(a.played)||0,Number(b.played)||0),correct:Math.max(Number(a.correct)||0,Number(b.correct)||0),best:Math.max(Number(a.best)||0,Number(b.best)||0),points:Math.max(Number(a.points)||0,Number(b.points)||0),unlockedStage:Math.max(Number(a.unlockedStage)||1,Number(b.unlockedStage)||1),bestStage:Math.max(Number(a.bestStage)||0,Number(b.bestStage)||0),coins:Math.max(Number(a.coins)||0,Number(b.coins)||0),hints:Math.max(Number(a.hints)||0,Number(b.hints)||0),streak:Math.max(Number(a.streak)||0,Number(b.streak)||0),dailyReward:[a.dailyReward,b.dailyReward].filter(Boolean).sort().at(-1)||'',lastVisit:[a.lastVisit,b.lastVisit].filter(Boolean).sort().at(-1)||''};};
  async function loadServerQuestions(){try{const r=await apiCall('/api/questions');(r.questions||[]).forEach(q=>{if(Number.isInteger(q.answer)&&!BANK.some(x=>x.serverId===q.id)){const difficulty=q.difficulty||'متوسط',stage=difficulty==='سهل'?1:difficulty==='صعب'?15:8;BANK.push({c:q.category||'عام',d:stage,q:q.question,a:q.options,k:q.answer,serverId:q.id});}});renderHome();}catch(e){console.warn('تعذر تحميل الأسئلة الإضافية:',e.message);}}
  async function syncProgress(){await apiCall('/api/progress',{method:'PUT',body:JSON.stringify({progress:load()})});$('notice').textContent='تمت مزامنة تقدمك مع حسابك.';}
- async function refreshAccount(){try{const me=await apiCall('/api/me');accountUser=me.user;if(accountUser){const remote=await apiCall('/api/progress'),merged=mergeProgress(remote.progress?.data,localForUser(accountUser.id));try{const economyState=await apiCall('/api/economy/state');const wallet=economyState?.wallet||{};merged.hints=Math.max(0,Number(wallet.hints)||0);merged.coins=Math.max(0,Number(wallet.coins)||0);}catch(e){console.warn('تعذر مزامنة المحفظة:',e.message);}localStorage.setItem('fqp-data',JSON.stringify(merged));localStorage.setItem('fqp-account-id',accountUser.id);await apiCall('/api/progress',{method:'PUT',body:JSON.stringify({progress:merged})});$('notice').textContent=`أهلاً ${accountUser.name} — حسابك متصل.`;renderHome();}}catch(e){console.warn('تعذر التحقق من الحساب:',e.message);}await loadServerQuestions();}
+ async function refreshAccount(){try{const me=await apiCall('/api/me');accountUser=me.user;if(accountUser){const remote=await apiCall('/api/progress'),merged=mergeProgress(remote.progress?.data,localForUser(accountUser.id));try{const economyState=await apiCall('/api/economy/state');const wallet=economyState?.wallet||{};merged.hints=Math.max(0,Number(wallet.hints)||0);merged.coins=Math.max(0,Number(wallet.coins)||0);}catch(e){console.warn('تعذر مزامنة المحفظة:',e.message);}localStorage.setItem('fqp-data',JSON.stringify(merged));localStorage.setItem('fqp-account-id',accountUser.id);await apiCall('/api/progress',{method:'PUT',body:JSON.stringify({progress:merged})});$('notice').textContent=`أهلاً ${accountUser.name} — حسابك متصل.`;renderHome();await refreshSeasonMini();}}catch(e){console.warn('تعذر التحقق من الحساب:',e.message);}await loadServerQuestions();if(accountUser)await refreshSeasonMini();}
  
  // Settings are local to this device; they never change account credentials or progress.
  const applyFqpPreferences=()=>{
@@ -1272,10 +1306,12 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const showNotes=()=>{
   if(!panel)return;
   const releases=[
-    {version:'21.3.4',date:'تحسين تجربة الهاتف',tag:'MOBILE UX',title:'تنقل أوضح وتخطيط أكثر ثباتًا على الشاشات الصغيرة',items:[
-      'منع عناصر الشبكات والأزرار الطويلة من توسيع الصفحة خارج عرض الهاتف.',
-      'تحسين الانتقال إلى عنوان المراحل وإخفاء اللوحات غير المرتبطة عند التنقل.',
-      'تحسين فتح غرف الأصدقاء من شريط التنقل السفلي.'
+    {version:'22.0.0',date:'تحديث رئيسي',tag:'MEGA UPDATE',title:'مركز لاعب جديد وتجربة لعب أسرع',items:[
+      'إضافة مركز تحكم يجمع المرحلة الحالية ودقة الإجابات والجولات المكتملة.',
+      'زر اللعب الرئيسي يكمل من آخر مرحلة مفتوحة بدل العودة إلى المرحلة الأولى.',
+      'إضافة بطاقة موسم تعرض النقاط والجولات والترتيب من بيانات الخادم الموثقة.',
+      'إضافة اختصارات مباشرة للجولة الموثقة وغرف الأصدقاء والبطولات الخاصة.',
+      'إضافة بحث فوري داخل تصنيفات الأسئلة مع رسالة واضحة عند عدم وجود نتائج.'
     ]},
     {version:'21.2.7',date:'تطوير مسيرة اللاعب',tag:'CAREER UPDATE',tag:'CAREER UPDATE',title:'إنجازات بتقدم حقيقي وسجل مسيرة أوضح',items:[
       'إزالة معالج قديم كان يتعارض مع شاشة الإنجازات المطوّرة.',
@@ -1289,7 +1325,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
       'الإبقاء على غرف الأصدقاء وبطولة الأسبوع وضربات الترجيح وباقي أوضاع اللعب.'
     ]}
   ];
-  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 21.3.4</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
+  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 22.0.0</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
   panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   document.getElementById('fqpCloseChangelog')?.addEventListener('click',()=>panel.classList.add('hidden'));
  };
@@ -1362,7 +1398,7 @@ document.getElementById('shareResult').addEventListener('click',async e=>{
   catch(err){ if(err.name!=='AbortError') b.textContent='تعذرت المشاركة'; }
 });
 </script>
-<script src="v17.js?v=21.3.4"></script>
+<script src="v17.js?v=22.0.0"></script>
 
 <script>
 // v18.2.0 · Purchase history and account wallet visibility.

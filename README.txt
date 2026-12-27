@@ -1,3 +1,15 @@
+Football Quiz Pro 22.0.0 — MEGA PLAYER EXPERIENCE UPDATE
+
+- Redesigned the home experience with a player command center and a clear season entry point.
+- Added quick access cards for verified rounds, friend rooms, and private tournaments.
+- The main play button now resumes from the highest unlocked stage instead of restarting at stage 1.
+- Added live category search with an accessible empty-result state.
+- Added compact player stats to the home command center.
+- Preserved existing account, progress, economy, Paymob, AdSense, database, tournament, and question-bank data structures.
+- No existing account, wallet, payment credential, or player progress is reset or migrated.
+
+Validation: run npm test; additionally inspect index inline scripts and service-worker cache version before deployment.
+
 Football Quiz Pro 21.3.4 — شارات أبطال المواسم
 
 - إضافة شارات أرشيفية مشتقة من ترتيب اللاعب في المواسم السابقة: بطل، وصيف، ثالث، ومشارك.
