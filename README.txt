@@ -542,3 +542,9 @@ Football Quiz Pro 21.3.2
 - Added a server-verified weekly season standings panel to the career dashboard.
 - Weekly season runs Monday 00:00 UTC to the next Monday.
 - Season points and rank are based only on server-verified rounds; public names remain opt-in.
+
+
+Football Quiz Pro 22.2.0
+- Expanded the playable campaign from 500 questions / 20 stages to 700 questions / 30 stages.
+- Added 200 unique campaign questions, including 80 new server questions.
+- Preserved existing account, progress, payment, and advertising configuration files.
