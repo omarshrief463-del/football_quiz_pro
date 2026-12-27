@@ -1,3 +1,7 @@
+Football Quiz Pro 22.1.1 — QUESTION BANK DISPLAY CLARIFICATION
+
+22.1.1: Clarified the two separate question-bank counts in the homepage, FAQ, SEO metadata, and player statistics: 500 local campaign questions across 20 stages, plus 620 server questions used by supported challenge/room modes. This release does not claim that the 620 server questions have been added to the 20-stage campaign.
+
 Football Quiz Pro 22.1.0 — EXPANDED QUESTION BANK
 ================================================
 - Added 70 new original Arabic football questions to the server-backed question pool.
