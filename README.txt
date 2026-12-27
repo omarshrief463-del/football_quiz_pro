@@ -548,3 +548,11 @@ Football Quiz Pro 22.2.0
 - Expanded the playable campaign from 500 questions / 20 stages to 700 questions / 30 stages.
 - Added 200 unique campaign questions, including 80 new server questions.
 - Preserved existing account, progress, payment, and advertising configuration files.
+
+
+Football Quiz Pro 22.3.0
+- Merged newly added subjects into the original seven categories; no separate NEW category tiles.
+- Kept all 700 playable questions and redistributed them across the 30-stage campaign.
+- Rebuilt the stage directory to explicitly render all 30 stages, including locked stages 21–30.
+- Added a visible stage-count/progress summary and a defensive fallback for the complete stage list.
+- Normalized server question categories to match the same seven category groups.
