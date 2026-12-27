@@ -1,3 +1,12 @@
+Football Quiz Pro 21.3.4 — شارات أبطال المواسم
+
+- إضافة شارات أرشيفية مشتقة من ترتيب اللاعب في المواسم السابقة: بطل، وصيف، ثالث، ومشارك.
+- الشارات للعرض والتوثيق فقط ولا تضيف عملات أو تغيّر أرصدة الحسابات.
+- الترتيب يعتمد على الجولات الموثقة على الخادم، ولا يتم تعديل بيانات اللاعبين القديمة.
+
+Football Quiz Pro 21.3.3 — سجل المواسم السابقة
+إضافة أرشيف قراءة فقط لآخر 8 مواسم أسبوعية، محسوب من الجولات الموثقة على الخادم، مع عرض البطل وأفضل ثلاثة ومركز اللاعب عند مشاركته. لا يتم إنشاء جوائز أو تعديل أرصدة أو إعادة كتابة بيانات الحسابات.
+
 
 
 الإصدار 21.2.7: توحيد شاشة الإنجازات وإضافة مؤشرات تقدم فعلية للإنجازات الموثقة وتحسين سجل مسيرة اللاعب بالتواريخ.
@@ -499,4 +508,10 @@ Football Quiz Pro 18.3.0 — Google OAuth setup
 Google OAuth uses authorization-code flow with PKCE and a one-time state value. Google verified email is required. When a verified Google email matches an existing Football Quiz Pro account, the Google identity is linked to that account so existing progress and purchases remain associated with the same user ID. No existing password is overwritten.
 
 
-تحديث 21.2.8: تحسين ثبات تخطيط الهاتف ومنع تمدد عناصر الشبكات أفقياً، وتحسين التنقل إلى المراحل وغرف الأصدقاء مع إخفاء اللوحات غير المرتبطة.
+تحديث 21.3.2: تحسين ثبات تخطيط الهاتف ومنع تمدد عناصر الشبكات أفقياً، وتحسين التنقل إلى المراحل وغرف الأصدقاء مع إخفاء اللوحات غير المرتبطة.
+
+
+Football Quiz Pro 21.3.2
+- Added a server-verified weekly season standings panel to the career dashboard.
+- Weekly season runs Monday 00:00 UTC to the next Monday.
+- Season points and rank are based only on server-verified rounds; public names remain opt-in.

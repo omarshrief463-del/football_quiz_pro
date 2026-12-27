@@ -1,6 +1,6 @@
 {
   "name": "football-quiz-pro",
-  "version": "21.2.8",
+  "version": "21.3.4",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Football Quiz Pro 21.2.8: verified career progress and achievements dashboard",
+  "description": "Football Quiz Pro 21.3.4: season awards and verified career archive",
   "dependencies": {
     "pg": "^8.16.3"
   }

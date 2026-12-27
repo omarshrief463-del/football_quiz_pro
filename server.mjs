@@ -378,7 +378,31 @@ const server = http.createServer(async (req, res) => {
         {id:'five_thousand_points',title:'أسطورة النقاط',description:'اجمع 5000 نقطة موثقة',unlocked:points>=5000}
       ];
       const recent = mine.sort((a,b)=>String(b.finishedAt||'').localeCompare(String(a.finishedAt||''))).slice(0,8).map(({points,correct,total,accuracy,finishedAt})=>({points,correct,total,accuracy,finishedAt}));
-      return json(res,200,{career:{level,xp:points,xpInLevel:points-levelFloor,xpForNextLevel:nextLevel-levelFloor,progressToNextLevel:Math.max(0,Math.min(100,Math.round((points-levelFloor)/(nextLevel-levelFloor)*100))),rounds,points,correct,total,accuracy,bestAccuracy:mine.reduce((m,r)=>Math.max(m,Number(r.accuracy)||0),0),achievements,recent},season:{name:'موسم الأساطير',status:'ongoing',note:'المستوى والخبرة محسوبان من الجولات التي تحقق منها الخادم فقط.'}});
+      // A real weekly season: Monday 00:00 UTC through the next Monday.
+      // Scores come only from server-verified rounds; names remain opt-in.
+      const now = new Date(), monday = new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+      monday.setUTCDate(monday.getUTCDate()-((monday.getUTCDay()+6)%7));
+      const nextMonday = new Date(monday.getTime()+7*86400000), seasonStart = monday.toISOString(), seasonEnd = nextMonday.toISOString();
+      const seasonRows = users.filter(u=>u.role!=='admin'&&progress[u.id]?.data?.leaderboardOptIn===true).map(u=>{
+        const played=secureResults.filter(r=>r.userId===u.id&&Date.parse(r.finishedAt||'')>=monday.getTime()&&Date.parse(r.finishedAt||'')<nextMonday.getTime());
+        return {userId:u.id,name:u.name,points:played.reduce((n,r)=>n+(Number(r.points)||0),0),rounds:played.length};
+      }).filter(r=>r.rounds>0).sort((a,b)=>b.points-a.points||b.rounds-a.rounds);
+      const mySeason=seasonRows.findIndex(r=>r.userId===careerUser.id);
+      // Build a read-only archive from verified results; no snapshots or user data are rewritten.
+      const history=[];
+      for(let offset=1;offset<=8;offset++){
+        const start=monday.getTime()-offset*7*86400000, end=start+7*86400000;
+        const rows=users.filter(u=>u.role!=='admin'&&progress[u.id]?.data?.leaderboardOptIn===true).map(u=>{
+          const played=secureResults.filter(r=>r.userId===u.id&&Date.parse(r.finishedAt||'')>=start&&Date.parse(r.finishedAt||'')<end);
+          return {userId:u.id,name:u.name,points:played.reduce((n,r)=>n+(Number(r.points)||0),0),rounds:played.length};
+        }).filter(r=>r.rounds>0).sort((a,b)=>b.points-a.points||b.rounds-a.rounds);
+        const mineAt=rows.findIndex(r=>r.userId===careerUser.id);
+        const myRank=mineAt>=0?mineAt+1:null;
+        const award=myRank===1?{id:'season_champion',title:'بطل الموسم',icon:'🏆'}:myRank===2?{id:'season_runner_up',title:'وصيف الموسم',icon:'🥈'}:myRank===3?{id:'season_third',title:'المركز الثالث',icon:'🥉'}:myRank?{id:'season_participant',title:'مشارك في الموسم',icon:'🎖️'}:null;
+        history.push({startsAt:new Date(start).toISOString(),endsAt:new Date(end).toISOString(),participants:rows.length,rank:myRank,myPoints:mineAt>=0?rows[mineAt].points:0,myRounds:mineAt>=0?rows[mineAt].rounds:0,award,champion:rows[0]?{name:rows[0].name,points:rows[0].points,rounds:rows[0].rounds}:null,top:rows.slice(0,3).map(({name,points,rounds})=>({name,points,rounds}))});
+      }
+      const season={name:'موسم الأساطير',status:'ongoing',note:'المستوى والخبرة محسوبان من الجولات التي تحقق منها الخادم فقط.',startsAt:seasonStart,endsAt:seasonEnd,points:mine.filter(r=>Date.parse(r.finishedAt||'')>=monday.getTime()&&Date.parse(r.finishedAt||'')<nextMonday.getTime()).reduce((n,r)=>n+(Number(r.points)||0),0),rounds:mine.filter(r=>Date.parse(r.finishedAt||'')>=monday.getTime()&&Date.parse(r.finishedAt||'')<nextMonday.getTime()).length,rank:mySeason>=0?mySeason+1:null,participants:seasonRows.length,top:seasonRows.slice(0,5).map(({name,points,rounds})=>({name,points,rounds})),history};
+      return json(res,200,{career:{level,xp:points,xpInLevel:points-levelFloor,xpForNextLevel:nextLevel-levelFloor,progressToNextLevel:Math.max(0,Math.min(100,Math.round((points-levelFloor)/(nextLevel-levelFloor)*100))),rounds,points,correct,total,accuracy,bestAccuracy:mine.reduce((m,r)=>Math.max(m,Number(r.accuracy)||0),0),achievements,recent},season});
     }
     if (req.method === 'POST' && route === '/api/register') {
       if (!rateLimit(req, 'register', 5)) return json(res, 429, { error: 'محاولات كثيرة، حاول لاحقاً' });
