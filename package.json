@@ -1,6 +1,6 @@
 {
   "name": "football-quiz-pro",
-  "version": "22.0.0",
+  "version": "22.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Football Quiz Pro 22.0.0: redesigned player command center, resume progression and searchable quiz categories",
+  "description": "Football Quiz Pro 22.1.0: 70 additional verified-format football questions across 620 server questions",
   "dependencies": {
     "pg": "^8.16.3"
   }

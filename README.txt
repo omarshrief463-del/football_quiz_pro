@@ -1,3 +1,14 @@
+Football Quiz Pro 22.1.0 — EXPANDED QUESTION BANK
+================================================
+- Added 70 new original Arabic football questions to the server-backed question pool.
+- Server-backed question bank now contains 620 unique questions.
+- New topics include laws of the game, tactics, stadiums, Egyptian football, African and international teams, competitions, refereeing, and football history.
+- Existing 550 questions are preserved. New question IDs use the bonus- prefix.
+- Both questions.json and data/questions.json are kept byte-identical.
+- The separate 500-question local stage bank and its 20-stage structure are preserved unchanged.
+- No user accounts, progress, wallet, payment settings, or AdSense settings were reset.
+- Service worker cache advanced to fqp-shell-v91.
+
 Football Quiz Pro 22.0.0 — MEGA PLAYER EXPERIENCE UPDATE
 
 - Redesigned the home experience with a player command center and a clear season entry point.

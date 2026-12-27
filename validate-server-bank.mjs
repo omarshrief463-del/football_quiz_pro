@@ -10,8 +10,8 @@ if (primaryRaw !== dataRaw) {
   throw new Error('questions.json and data/questions.json are not identical.');
 }
 const questions = JSON.parse(primaryRaw);
-if (!Array.isArray(questions) || questions.length !== 550) {
-  throw new Error(`Expected 550 server questions; found ${Array.isArray(questions) ? questions.length : 'invalid data'}.`);
+if (!Array.isArray(questions) || questions.length !== 620) {
+  throw new Error(`Expected 620 server questions; found ${Array.isArray(questions) ? questions.length : 'invalid data'}.`);
 }
 const ids = new Set();
 const texts = new Set();
