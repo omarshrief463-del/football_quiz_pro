@@ -471,26 +471,21 @@ body{scroll-padding-bottom:100px}
 .leaderboard-list .admin-note{background:linear-gradient(110deg,#14233a,#101b2d);border:1px solid #2b405f}
 .leaderboard-list .admin-note:first-child{border-color:#d5ae5b88}
 [data-rank-period]{min-width:0;padding:9px 5px!important;font-size:12px!important}
-</style></head>
+</style>
+<style id="fqp-player-hero-style">
+.fqp-player-hero{display:flex;align-items:center;gap:12px;margin:-3px 0 0;padding:13px 15px;border:1px solid #2e5368;border-radius:16px;background:linear-gradient(110deg,#10283a,#14243b 65%,#173b42);box-shadow:0 8px 22px #0003}.fqp-player-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:13px;background:#43d9ca20;border:1px solid #43d9ca55;font-size:23px}.fqp-player-copy{display:flex;flex-direction:column;gap:2px;min-width:0}.fqp-player-copy small{color:#8edbd5;font-size:10px}.fqp-player-copy strong{color:#f4f7fc;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fqp-player-copy span{color:#aebbd4;font-size:10px}.fqp-player-copy span b{color:#f4c66d}.fqp-player-tag{margin-inline-start:auto;padding:7px 9px;border-radius:9px;background:#ffffff0b;border:1px solid #ffffff16;color:#b9c9dc;font-size:10px;white-space:nowrap}@media(max-width:420px){.fqp-player-hero{padding:11px 12px}.fqp-player-tag{font-size:9px;padding:6px 7px}.fqp-player-copy strong{font-size:13px}}
+</style>
+</head>
 <body><main class="app">
 <header class="top"><div class="brand"><img class="brand-mark" src="logo.svg?v=21.0.3" alt="Football Quiz Pro" style="border-radius:22%"><span>FOOTBALL <b>QUIZ PRO</b><small class="brand-ar">تحدي كرة القدم</small></span></div><div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 الصوت يعمل</button></div></header>
 <section id="home">
 <div class="hero"><div class="eyebrow">تحدّى معلوماتك الكروية</div><h1>هل أنت أسطورة الكرة؟</h1><p>500 سؤال كروي، 20 مرحلة تصاعدية، وتحديات تختبر ذاكرتك وفهمك للعبة.</p><div class="hero-actions"><button class="btn" id="quickStart">ابدأ اللعب <span aria-hidden="true">←</span></button></div><div class="hero-sub"><button class="btn secondary" type="button" data-go="dailyBtn">🎯 تحدي اليوم</button><button class="btn secondary" type="button" data-go="friendRoomsBtn">👥 العب مع أصدقائك</button><button class="btn secondary" type="button" id="blitzStart">⚡ تحدي السرعة</button></div></div>
-<section class="seo-guide" aria-labelledby="seo-guide-title">
- <h2 id="seo-guide-title">عن Football Quiz Pro</h2>
- <p>Football Quiz Pro لعبة أسئلة كرة قدم مجانية باللغة العربية، تساعدك تختبر معلوماتك عن تاريخ اللعبة والبطولات والأندية والمنتخبات والنجوم. ابدأ من المراحل الأولى وتدرّج في مستوى الصعوبة، أو جرّب تحدي اليوم وضربات الترجيح.</p>
- <div class="seo-faq">
-  <h3>أسئلة شائعة</h3>
-  <details><summary>هل اللعبة مجانية؟</summary><p>نعم، يمكنك لعب التحديات والانتقال بين المراحل مجانًا.</p></details>
-  <details><summary>كم عدد الأسئلة والمراحل؟</summary><p>يضم بنك اللعبة 500 سؤال موزعة على 20 مرحلة متنوعة.</p></details>
-  <details><summary>هل يمكن اللعب مع الأصدقاء؟</summary><p>تتضمن اللعبة غرف أصدقاء وتحديات جماعية عند توفر الاتصال بالخادم.</p></details>
-  <details><summary>هل تعمل اللعبة على الهاتف؟</summary><p>نعم، الواجهة مصممة لتناسب الهواتف وأجهزة الكمبيوتر، ويمكن تثبيتها كتطبيق ويب.</p></details>
- </div>
-</section>
+
 <style>
 .seo-guide{margin:28px 0 18px;padding:20px;border:1px solid #2b3c62;border-radius:20px;background:linear-gradient(145deg,#121c34,#10182c);line-height:1.9}
 .seo-guide h2{margin:0 0 10px}.seo-guide>p,.seo-faq p{color:#b9c6e2;font-size:14px}.seo-faq{margin-top:18px}.seo-faq h3{font-size:16px}.seo-faq details{padding:12px 2px;border-top:1px solid #2b3c62}.seo-faq summary{font-weight:800;cursor:pointer}.seo-faq details p{margin:8px 0 0}
 </style>
+<section class="fqp-player-hero" aria-label="ملف اللاعب السريع"><div class="fqp-player-avatar" aria-hidden="true">⚽</div><div class="fqp-player-copy"><small>أهلاً بعودتك</small><strong id="fqp-player-name">لاعب الكرة</strong><span>مستواك الحالي <b id="fqp-player-level">1</b></span></div><div class="fqp-player-tag">جاهز للتحدي؟</div></section>
 <div class="stats"><div class="stat"><strong id="totalPlayed">0</strong><small>سؤال تمت الإجابة عنه</small></div><div class="stat"><strong id="totalCorrect">0</strong><small>إجابة صحيحة</small></div><div class="stat"><strong id="bestScore">0</strong><small>أفضل نتيجة</small></div></div>
 
 <section class="fqp-v15-hub" id="fqpSeasonHub" aria-label="مركز الموسم الجديد">
@@ -533,6 +528,17 @@ body{scroll-padding-bottom:100px}
 </div>
 <button class="btn secondary account-reset" id="resetBtn" data-danger>إعادة ضبط التقدم</button>
 </div>
+<section class="seo-guide" aria-labelledby="seo-guide-title">
+ <h2 id="seo-guide-title">عن Football Quiz Pro</h2>
+ <p>Football Quiz Pro لعبة أسئلة كرة قدم مجانية باللغة العربية، تساعدك تختبر معلوماتك عن تاريخ اللعبة والبطولات والأندية والمنتخبات والنجوم. ابدأ من المراحل الأولى وتدرّج في مستوى الصعوبة، أو جرّب تحدي اليوم وضربات الترجيح.</p>
+ <div class="seo-faq">
+  <h3>أسئلة شائعة</h3>
+  <details><summary>هل اللعبة مجانية؟</summary><p>نعم، يمكنك لعب التحديات والانتقال بين المراحل مجانًا.</p></details>
+  <details><summary>كم عدد الأسئلة والمراحل؟</summary><p>يضم بنك اللعبة 500 سؤال موزعة على 20 مرحلة متنوعة.</p></details>
+  <details><summary>هل يمكن اللعب مع الأصدقاء؟</summary><p>تتضمن اللعبة غرف أصدقاء وتحديات جماعية عند توفر الاتصال بالخادم.</p></details>
+  <details><summary>هل تعمل اللعبة على الهاتف؟</summary><p>نعم، الواجهة مصممة لتناسب الهواتف وأجهزة الكمبيوتر، ويمكن تثبيتها كتطبيق ويب.</p></details>
+ </div>
+</section>
 <section id="commercialPanel" class="card hidden" aria-live="polite"></section>
 <div id="statsPanel" class="card hidden"></div><div id="notice" class="toast"></div>
 </section>
@@ -742,6 +748,8 @@ function renderHome(){let d=load();$("totalPlayed").textContent=d.played;$("tota
 const xp=Math.max(0,Number(d.played)||0)*10+Math.max(0,Number(d.correct)||0)*5;
 const level=Math.floor(xp/100)+1,levelXp=xp%100,accuracy=d.played?Math.round((Number(d.correct)||0)/Number(d.played)*100):0,streak=Math.max(0,Number(d.streak)||0);
 if($("fqpLevel"))$("fqpLevel").textContent=level;
+if($("fqp-player-name"))$("fqp-player-name").textContent=accountUser?.displayName||accountUser?.name||"لاعب الكرة";
+if($("fqp-player-level"))$("fqp-player-level").textContent=level;
 if($("fqpLevelBar"))$("fqpLevelBar").style.width=levelXp+"%";
 if($("fqpLevelProgress"))$("fqpLevelProgress").textContent=`${levelXp} / 100 XP للمستوى ${level+1}`;
 if($("fqpAccuracy"))$("fqpAccuracy").textContent=accuracy+"%";
