@@ -569,3 +569,10 @@ Football Quiz Pro 22.3.0
 
 
 22.4.0 — إعادة تصميم الإعدادات بواجهة سوداء وذهبية مع الصوت والاهتزاز وصوت/تأثيرات الجمهور والمشاركة والتقييم، وتحديث واجهة السؤال لتشمل مؤقت 30 ثانية ومؤشرات الجولة وأزرار 50:50 والتخطي والجمهور والوقت الإضافي.
+
+
+Football Quiz Pro 23.0.0
+- Removed Other Games and Rate App from settings; compacted settings overlay.
+- Unified stage palette with the app navy, teal and gold identity.
+- Added a short, skippable animated game intro.
+- All four lifelines now cost 10 coins per use; server wallet is authoritative for signed-in players. Legacy hint balances are preserved and not consumed.

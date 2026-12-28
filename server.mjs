@@ -332,11 +332,9 @@ const server = http.createServer(async (req, res) => {
       if (!rateLimit(req,'economy-use-hint',60,60*60*1000)) return json(res,429,{error:'استخدمت مساعدات كثيرة خلال وقت قصير'});
       const a=economyAccount(user.id);
       const assistCost=10;
-      if (a.hints > 0) a.hints -= 1;
-      else {
-        if (a.coins < assistCost) return json(res,409,{error:'رصيد العملات غير كافٍ. تحتاج 10 عملات لاستخدام المساعدة.'});
-        a.coins -= assistCost;
-      }
+      // All in-game lifelines are coin-priced. Legacy hint inventory is preserved, not consumed.
+      if (a.coins < assistCost) return json(res,409,{error:'رصيد العملات غير كافٍ. تحتاج 10 عملات لاستخدام المساعدة.'});
+      a.coins -= assistCost;
       await saveEconomy();
       return json(res,200,{ok:true,cost:assistCost,wallet:{coins:a.coins,hints:a.hints,streak:a.streak}});
     }
