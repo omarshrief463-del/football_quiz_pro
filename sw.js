@@ -1,5 +1,5 @@
-const CACHE='fqp-shell-v92';
-const FILES=['./index.html','./manifest.webmanifest','./logo.svg','./icon-180.png','./icon-192.png','./icon-512.png','./ads-config.js','./ads.js','./v17.js?v=22.3.1'];
+const CACHE='fqp-shell-v90';
+const FILES=['./index.html','./manifest.webmanifest','./logo.svg','./icon-180.png','./icon-192.png','./icon-512.png','./ads-config.js','./ads.js','./v17.js?v=22.3.2'];
 
 self.addEventListener('install', event=>{
   event.waitUntil((async()=>{

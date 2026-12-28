@@ -20,8 +20,18 @@ css.textContent=`
 .answer.correct{animation:v16pop .4s}
 @keyframes v16pop{50%{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.answer.correct{animation:none}}
-#stages{display:none}`;
+
+.v16-map-group{padding:14px;border:1px solid #34496e;border-radius:19px;background:linear-gradient(145deg,#172844,#101a30);box-shadow:0 8px 22px #0002}
+.v16-map-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid #34496e}
+.v16-map-head b{font-size:15px;color:#f3f6ff}.v16-map-head small{font-size:11px;color:#8ee7df;background:#203653;border:1px solid #3b597c;border-radius:99px;padding:5px 9px}
+.v16-map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.v16-node{display:flex;align-items:center;gap:9px;width:100%;min-width:0;min-height:76px;padding:10px;border-radius:15px;text-align:right;background:linear-gradient(145deg,#203655,#15233d);border:1px solid #3b5279;color:#f4f7ff}
+.v16-node:disabled{opacity:.62;filter:saturate(.65)}.v16-node-num{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:11px;background:#2a4262;color:#8ee7df;font-weight:900;font-size:13px}
+.v16-node-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.v16-node-copy b{font-size:12px;color:#f4f7ff}.v16-node-copy small{font-size:9px;color:#aebed8;line-height:1.4}.v16-node-stars{font-size:12px;letter-spacing:2px;color:#e8c66e}.v16-node-lock,.v16-node-go{font-size:15px}
+@media(max-width:360px){.v16-map-grid{grid-template-columns:1fr}.v16-node{min-height:68px}}
+#stages{display:flex!important;flex-direction:column;gap:14px;max-height:none!important;overflow:visible!important}`;
 document.head.append(css);
+
 const el=(tag,cls,html='')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;return e;};
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const home=$('home'), hero=home.querySelector('.hero');
@@ -52,10 +62,18 @@ function custom(kind,list){
 function drawMap(){
   const d=load(), stars=d.stars||{};
   map.innerHTML='';
-  for(let n=1;n<=20;n++){
-    const s=stars[n]||0, locked=n>d.unlockedStage;
-    const b=el('button','v16-node',`${locked?'🔒 ':''}المرحلة ${n}<b>${'★'.repeat(s)}${'☆'.repeat(3-s)}</b>`);
-    b.disabled=locked; b.onclick=()=>startStage(n); map.append(b);
+  const names=['دوري التأسيس','دوري المنافسة','دوري المحترفين','دوري النخبة','دوري الأساطير','دوري القمة'];
+  for(let g=0;g<6;g++){
+    const section=el('section','v16-map-group');
+    const from=g*5+1,to=from+4;
+    section.innerHTML=`<div class="v16-map-head"><b>${names[g]}</b><small>المراحل ${from}–${to}</small></div>`;
+    const grid=el('div','v16-map-grid');
+    for(let n=from;n<=to;n++){
+      const s=Math.max(0,Math.min(3,Number(stars[n])||0)),locked=n>Math.max(1,Number(d.unlockedStage)||1);
+      const b=el('button','v16-node',`<span class="v16-node-num">${String(n).padStart(2,'0')}</span><span class="v16-node-copy"><b>المرحلة ${n}</b><small>${locked?'مقفولة · أكمل المرحلة السابقة':'متاحة للعب'}</small><span class="v16-node-stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span></span>${locked?'<span class="v16-node-lock">🔒</span>':'<span class="v16-node-go">←</span>'}`);
+      b.disabled=locked;b.setAttribute('aria-label',`المرحلة ${n}${locked?' مقفولة':' متاحة'}`);b.onclick=()=>startStage(n);grid.append(b);
+    }
+    section.append(grid);map.append(section);
   }
 }
 menu.onclick=e=>{
