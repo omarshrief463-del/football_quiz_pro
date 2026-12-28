@@ -41,7 +41,7 @@ const historyPanel=el('section','card hidden'); historyPanel.style.margin='14px 
 const weeklyPanel=el('section','card hidden'); weeklyPanel.style.margin='14px 0';
 hero.after(menu,map,historyPanel,weeklyPanel);
 const hub=$('fqpSeasonHub'); if(hub)$('stages').after(hub);
-const life=el('div','v16-life fqp-life-bar','<button data-l="half">✂️<small>50:50</small></button><button data-l="swap">⏭️<small>تخطي</small></button><button data-l="crowd">👥<small>الجمهور</small></button><button data-l="time">⏱️<small>وقت إضافي</small></button>');
+const life=el('div','v16-life fqp-life-bar','<button data-l="half">✂️<small>50:50 · 10🪙</small></button><button data-l="swap">⏭️<small>تخطي · 10🪙</small></button><button data-l="crowd">👥<small>الجمهور · 10🪙</small></button><button data-l="time">⏱️<small>وقت إضافي · 10🪙</small></button>');
 const noAssistBadge=el('span','new-tag hidden','قفل المساعدات');
 const hud=el('div','fqp-game-hud','<div class="fqp-game-stat"><span>🟢 <b id="fqpHudCorrect">0</b></span><span>🔴 <b id="fqpHudWrong">0</b></span></div><div class="fqp-timer-ring" id="fqpTimerRing"><b id="fqpHudTime">30</b><small>sec</small></div><div class="fqp-game-stat"><span>🪙 <b id="fqpHudCoins">0</b></span><span>▣ <b id="fqpHudScore">0</b></span></div>');
 $('game').insertBefore(hud,$('game').firstElementChild);
@@ -127,10 +127,17 @@ showQuestion=function(){
   shots.textContent=mode==='pen'?[0,1,2,3,4].map(i=>kicks[i]||'⚪').join(''):'';
   lifeState();updateHud();
 };
-life.addEventListener('click',e=>{
+life.addEventListener('click',async e=>{
   if(isNoAssistRound()){e.preventDefault();e.stopImmediatePropagation();lifeState();return;}
   const b=e.target.closest('button'); if(!b||b.disabled||answered||secureMode||mode==='blitz'||mode==='pen')return;
   const k=b.dataset.l, q=questions[index];
+  // Every lifeline is paid with 10 coins; server wallet is authoritative for signed-in players.
+  const wallet=load();
+  try{
+    if(typeof accountUser!=='undefined'&&accountUser){const paid=await apiCall('/api/economy/use-hint',{method:'POST',body:'{}'});wallet.coins=Math.max(0,Number(paid.wallet?.coins)||0);wallet.hints=Math.max(0,Number(paid.wallet?.hints)||0);}
+    else{wallet.hints=Math.max(0,Number(wallet.hints)||0);wallet.coins=Math.max(0,Number(wallet.coins)||0);if(wallet.hints>0)wallet.hints--;else if(wallet.coins>=10)wallet.coins-=10;else{$('feedback').textContent='رصيدك غير كافٍ. تحتاج 10 عملات لاستخدام المساعدة.';return;}}
+    save(wallet);
+  }catch(err){$('feedback').textContent=err.message||'رصيد العملات غير كافٍ.';return;}
   if(k==='half')shuffle([...document.querySelectorAll('.answer')].filter(x=>+x.dataset.i!==q.k)).slice(0,2).forEach(x=>{x.disabled=true;x.style.visibility='hidden';});
   if(k==='time'){seconds+=15;$('time').textContent=seconds;document.querySelector('.timer').classList.remove('danger');}
   if(k==='crowd'){if(localStorage.getItem('fqp-crowd')!=='off')playSound('crowd');const q=questions[index],correctPct=48+Math.floor(Math.random()*35),rest=100-correctPct,other=[Math.floor(rest*.38),Math.floor(rest*.32),0];other[2]=rest-other[0]-other[1];let vals=[],oi=0;for(let n=0;n<4;n++)vals.push(n===q.k?correctPct:other[oi++]);$('feedback').textContent='تصويت الجمهور: '+vals.map((v,i)=>String.fromCharCode(65+i)+' '+v+'%').join(' · ');$('feedback').style.color='#e5c76b';used[k]=true;lifeState();return;}

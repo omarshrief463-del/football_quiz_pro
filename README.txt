@@ -1,3 +1,10 @@
+Football Quiz Pro 22.4.1
+- Settings open immediately as a fixed top overlay; inner scrolling only.
+- Six stage leagues receive distinct color themes.
+- Each in-game lifeline costs 10 coins; signed-in wallets are charged server-side.
+- Primary hint also costs 10 coins.
+- Service worker cache advanced to fqp-shell-v92.
+
 Football Quiz Pro 22.1.1 — QUESTION BANK DISPLAY CLARIFICATION
 
 22.1.1: Clarified the two separate question-bank counts in the homepage, FAQ, SEO metadata, and player statistics: 500 local campaign questions across 20 stages, plus 620 server questions used by supported challenge/room modes. This release does not claim that the 620 server questions have been added to the 20-stage campaign.

@@ -331,10 +331,14 @@ const server = http.createServer(async (req, res) => {
       if (!requireAuth(user,res)) return;
       if (!rateLimit(req,'economy-use-hint',60,60*60*1000)) return json(res,429,{error:'استخدمت مساعدات كثيرة خلال وقت قصير'});
       const a=economyAccount(user.id);
-      if (a.hints < 1) return json(res,409,{error:'لا توجد مساعدات متاحة في محفظتك'});
-      a.hints -= 1;
+      const assistCost=10;
+      if (a.hints > 0) a.hints -= 1;
+      else {
+        if (a.coins < assistCost) return json(res,409,{error:'رصيد العملات غير كافٍ. تحتاج 10 عملات لاستخدام المساعدة.'});
+        a.coins -= assistCost;
+      }
       await saveEconomy();
-      return json(res,200,{ok:true,wallet:{coins:a.coins,hints:a.hints,streak:a.streak}});
+      return json(res,200,{ok:true,cost:assistCost,wallet:{coins:a.coins,hints:a.hints,streak:a.streak}});
     }
     if (req.method === 'GET' && route === '/api/leaderboard') {
       const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
