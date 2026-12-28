@@ -1,6 +1,6 @@
 {
   "name": "football-quiz-pro",
-  "version": "22.3.0",
+  "version": "22.3.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Football Quiz Pro 22.3.0: integrated categories and complete 30-stage campaign",
+  "description": "Football Quiz Pro 22.3.1: faster startup cache and refreshed complete 30-stage directory",
   "dependencies": {
     "pg": "^8.16.3"
   }

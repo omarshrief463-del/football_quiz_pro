@@ -505,6 +505,26 @@ body{scroll-padding-bottom:100px}
 .fqp-release-list ul{padding-inline-start:22px;max-width:100%}
 .fqp-release-list li{line-height:1.85;overflow-wrap:anywhere}
 </style>
+
+<style id="fqp-stage-refresh-2231">
+/* 22.3.1: refreshed stage directory, fully expanded and mobile-friendly */
+#stages{display:flex;flex-direction:column;gap:16px;max-height:none!important;overflow:visible!important;contain:initial!important}
+#stages .stage-group{display:block!important;position:relative;overflow:visible!important;max-height:none!important;margin:0;padding:16px;border:1px solid #34496e;border-radius:22px;background:linear-gradient(145deg,#172844 0%,#101a30 100%);box-shadow:0 12px 28px #0003}
+#stages .stage-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:2px 3px 10px;border-bottom:1px solid #34496e}
+#stages .stage-group-head b{font-size:16px;color:#f2f6ff}
+#stages .stage-group-head small{white-space:nowrap;color:#8ee7df;background:#203653;border:1px solid #3b597c;border-radius:999px;padding:6px 10px}
+#stages .stage-group .categories{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#stages .stage-group .cat{display:flex!important;align-items:center;gap:10px;width:100%;min-width:0;min-height:82px;padding:12px;border:1px solid #3b5279;border-radius:17px;background:linear-gradient(145deg,#203655,#15233d);text-align:start;box-shadow:0 5px 14px #0002;transition:transform .18s,border-color .18s,background .18s}
+#stages .stage-group .cat:not(:disabled):active{transform:scale(.98)}
+#stages .stage-group .cat:disabled{opacity:.68!important;filter:saturate(.72);cursor:not-allowed}
+#stages .stage-group .cat .emoji{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#2a4262;font-size:20px}
+#stages .stage-group .cat span:last-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+#stages .stage-group .cat b{font-size:13px;line-height:1.45;color:#f4f7ff}
+#stages .stage-group .cat small{font-size:10px;line-height:1.5;color:#aebed8}
+#stages .stage-directory-summary{position:sticky;top:8px;z-index:2;box-shadow:0 8px 22px #0003}
+@media(max-width:480px){#stages .stage-group{padding:12px;border-radius:19px}#stages .stage-group .categories{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#stages .stage-group .cat{min-height:88px;padding:9px;gap:7px;border-radius:14px}#stages .stage-group .cat .emoji{flex-basis:32px;width:32px;height:32px;font-size:17px}#stages .stage-group .cat b{font-size:11px}#stages .stage-group .cat small{font-size:9px}#stages .stage-group-head b{font-size:14px}#stages .stage-group-head small{font-size:10px;padding:5px 7px}}
+@media(max-width:350px){#stages .stage-group .categories{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body><main class="app">
 <header class="top"><div class="brand"><img class="brand-mark" src="logo.svg?v=21.0.3" alt="Football Quiz Pro" style="border-radius:22%"><span>FOOTBALL <b>QUIZ PRO</b><small class="brand-ar">تحدي كرة القدم</small></span></div><div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 الصوت يعمل</button></div></header>
@@ -609,7 +629,7 @@ body{scroll-padding-bottom:100px}
 <button class="btn hidden" id="next">السؤال التالي ←</button>
 </section>
 <section id="result" class="card hidden result"><div class="big" id="resultEmoji">🏆</div><h2 id="resultTitle">أحسنت!</h2><p id="resultText" class="muted"></p><div class="stats"><div class="stat"><strong id="roundCorrect">0</strong><small>إجابات صحيحة</small></div><div class="stat"><strong id="roundPoints">0</strong><small>نقطة</small></div><div class="stat"><strong id="roundPercent">0%</strong><small>الدقة</small></div></div><button class="btn" id="shareResult" type="button" style="margin-inline-end:8px">شارك نتيجتك</button><button class="btn" id="backHome">العودة للرئيسية</button></section>
-<div class="foot">Football Quiz Pro v22.3.0 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
+<div class="foot">Football Quiz Pro v22.3.1 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
 <div id="consentBanner" class="consent-banner hidden"><span>نحفظ تقدمك على هذا الجهاز، وعند تسجيل الدخول تتم مزامنته مع الخادم. لا يظهر اسمك في الترتيب العام إلا إذا فعّلت المشاركة بنفسك.</span><button class="btn" id="acceptConsent">موافق</button></div></main>
 <script>
 const BANK = [
@@ -829,8 +849,10 @@ const unlockedStage=Math.max(1,Math.min(30,Number(d.unlockedStage)||1));
 const completed=unlockedStage-1;
 const groupHtml=groups.map(g=>{let done=Math.max(0,Math.min(g.to,completed)-g.from+1),pct=done/5*100;let cards=stageNames.slice(g.from-1,g.to).map((n,j)=>{let num=g.from+j,locked=num>unlockedStage;return `<button class="cat ${locked?'':'active'}" data-stage="${num}" ${locked?'disabled':''} aria-label="المرحلة ${num}: ${n}" style="${locked?'opacity:.55;cursor:not-allowed':''}"><span class="emoji">${locked?'🔒':stageIcons[num-1]}</span><span><b>${num}. ${n}</b><small>${locked?'مقفولة · افتحها بالنجاح في السابقة':`${stageBuckets[num-1].length} سؤالاً · ${num<=5?'مستوى تأسيسي':num<=10?'مستوى متوسط':num<=15?'مستوى متقدم':num<=20?'مستوى خبير':num<=25?'مستوى أسطوري':'مستوى القمة'}`}</small></span></button>`;}).join("");return `<section class="stage-group" data-stage-group="${g.from}-${g.to}"><div class="stage-group-head"><b>${g.name}</b><small>${done}/5 مراحل مفتوحة · ${g.from}–${g.to}</small></div><div class="stage-progress"><span style="width:${pct}%"></span></div><div class="categories">${cards}</div><div class="muted" style="font-size:11px;margin:9px 3px 0">${g.sub}</div></section>`;}).join("");
 $("stages").innerHTML=`<div class="stage-directory-summary"><b>30 مرحلة · 700 سؤال</b><span>أنت فاتح ${unlockedStage} من 30 مرحلة</span></div>${groupHtml}`;
+$("stages").dataset.stageCount="30";
 // Defensive fallback: always render all 30 stage entries if a future layout edit omits a group.
-if($("stages").querySelectorAll("[data-stage]").length!==30){const fallback=stageNames.map((n,i)=>{const num=i+1,locked=num>unlockedStage;return `<button class="cat ${locked?'':'active'}" data-stage="${num}" ${locked?'disabled':''}><span class="emoji">${locked?'🔒':stageIcons[i]}</span><span><b>${num}. ${n}</b><small>${stageBuckets[i].length} سؤالاً · ${locked?'مقفولة':'متاحة'}</small></span></button>`;}).join("");$("stages").innerHTML=`<div class="stage-group"><div class="categories">${fallback}</div></div>`;}
+if($("stages").querySelectorAll("[data-stage]").length!==30){
+ if($("stages").querySelectorAll("[data-stage-group]").length!==6) console.warn("Stage group count mismatch; using complete fallback.");const fallback=stageNames.map((n,i)=>{const num=i+1,locked=num>unlockedStage;return `<button class="cat ${locked?'':'active'}" data-stage="${num}" ${locked?'disabled':''}><span class="emoji">${locked?'🔒':stageIcons[i]}</span><span><b>${num}. ${n}</b><small>${stageBuckets[i].length} سؤالاً · ${locked?'مقفولة':'متاحة'}</small></span></button>`;}).join("");$("stages").innerHTML=`<div class="stage-group"><div class="categories">${fallback}</div></div>`;}
 document.querySelectorAll("#stages [data-stage]").forEach(b=>b.onclick=()=>startStage(+b.dataset.stage));
 const allCats=CATS;$("categories").innerHTML=allCats.map(([n,e,desc])=>{const count=BANK.filter(q=>q.c===n).length;return `<button class="cat" data-cat="${escHtml(n)}"><span class="emoji">${e}</span><span><b>${escHtml(n)}</b><small>${desc} · ${count} سؤال</small></span></button>`;}).join("");
 document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start(b.dataset.cat));
@@ -1036,7 +1058,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     const notice=document.getElementById('fqpUpdateNotice');
     const showNotice=()=>notice?.classList.add('show');
     const hideNotice=()=>notice?.classList.remove('show');
-    const APP_UI_VERSION='22.3.0';
+    const APP_UI_VERSION='22.3.1';
     let registration=null, refreshing=false;
     const updateButton=document.getElementById('fqpManualUpdateBtn');
     const setUpdateStatus=(message)=>{
@@ -1059,7 +1081,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     });
     const activateUpdate=async()=>{
       if(!registration)registration=await navigator.serviceWorker.getRegistration();
-      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=22.3.0',{updateViaCache:'none'});
+      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=22.3.1',{updateViaCache:'none'});
       await registration.update();
       if(registration.installing)await waitForWorker(registration.installing);
       const waiting=registration.waiting;
@@ -1094,7 +1116,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     };
     updateButton?.addEventListener('click',()=>window.fqpManualUpdateCheck());
     try{
-      registration=await navigator.serviceWorker.register('./sw.js?build=22.3.0',{updateViaCache:'none'});
+      registration=await navigator.serviceWorker.register('./sw.js?build=22.3.1',{updateViaCache:'none'});
       if(registration.waiting && navigator.serviceWorker.controller) showNotice();
       registration.addEventListener('updatefound',()=>{
         const worker=registration.installing;
@@ -1315,7 +1337,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const showNotes=()=>{
   if(!panel)return;
   const releases=[
-    {version:'22.3.0',date:'توسعة كبرى للمراحل',tag:'700 QUESTIONS',title:'700 سؤال قابل للعب عبر 30 مرحلة',items:[
+    {version:'22.3.1',date:'توسعة كبرى للمراحل',tag:'700 QUESTIONS',title:'700 سؤال قابل للعب عبر 30 مرحلة',items:[
       'إضافة 200 سؤال جديد وفريد إلى اللعب الأساسي وبنك الخادم.',
       'توسيع الحملة إلى 30 مرحلة مع توزيع 23–24 سؤالًا في كل مرحلة.',
       'دمج أسئلة التكتيك والتحكيم والتاريخ والملاعب داخل التصنيفات السبعة الأصلية بدل إنشاء بطاقات تصنيف منفصلة.',
@@ -1338,7 +1360,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
       'الإبقاء على غرف الأصدقاء وبطولة الأسبوع وضربات الترجيح وباقي أوضاع اللعب.'
     ]}
   ];
-  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 22.3.0</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
+  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 22.3.1</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
   panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   document.getElementById('fqpCloseChangelog')?.addEventListener('click',()=>panel.classList.add('hidden'));
  };
@@ -1411,7 +1433,7 @@ document.getElementById('shareResult').addEventListener('click',async e=>{
   catch(err){ if(err.name!=='AbortError') b.textContent='تعذرت المشاركة'; }
 });
 </script>
-<script src="v17.js?v=22.3.0"></script>
+<script src="v17.js?v=22.3.1"></script>
 
 <script>
 // v18.2.0 · Purchase history and account wallet visibility.

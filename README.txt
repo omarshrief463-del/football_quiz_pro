@@ -556,3 +556,6 @@ Football Quiz Pro 22.3.0
 - Rebuilt the stage directory to explicitly render all 30 stages, including locked stages 21–30.
 - Added a visible stage-count/progress summary and a defensive fallback for the complete stage list.
 - Normalized server question categories to match the same seven category groups.
+
+
+22.3.1 — تحسين عرض المراحل الثلاثين بتصميم متجاوب، ضمان ظهور المجموعات الست، وتحديث إصدار التخزين المؤقت. ملاحظة: شاشة انتظار Bonto المجانية شاشة استضافة خارج التطبيق ولا يمكن إزالتها من ملفات الموقع.
