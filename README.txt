@@ -576,3 +576,9 @@ Football Quiz Pro 23.0.0
 - Unified stage palette with the app navy, teal and gold identity.
 - Added a short, skippable animated game intro.
 - All four lifelines now cost 10 coins per use; server wallet is authoritative for signed-in players. Legacy hint balances are preserved and not consumed.
+
+
+Football Quiz Pro 23.0.1
+- Refined compact settings layout; removed sharing shortcut from settings to keep controls focused on in-app preferences.
+- Enhanced intro screen with app-native feature highlights and improved logo presentation.
+- Updated application and service-worker cache version.

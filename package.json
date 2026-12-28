@@ -1,6 +1,6 @@
 {
   "name": "football-quiz-pro",
-  "version": "23.0.0",
+  "version": "23.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Football Quiz Pro 23.0.0: unified navy-teal-gold redesign, animated intro, compact settings and coin-priced lifelines",
+  "description": "Football Quiz Pro 23.0.1: unified navy-teal-gold redesign, animated intro, compact settings and coin-priced lifelines",
   "dependencies": {
     "pg": "^8.16.3"
   }
