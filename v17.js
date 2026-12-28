@@ -12,7 +12,7 @@ css.textContent=`
 .v16-node:nth-child(even){align-self:flex-end}
 .v16-node:disabled{opacity:.4;cursor:default}
 .v16-node b{display:block;color:var(--gold)}
-.v16-life{display:flex;gap:8px;margin:10px 0}
+.v16-life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 4px;padding:10px;border:1px solid #7e6a3b;border-radius:18px;background:#090c0de8}.v16-life button{aspect-ratio:1/1;min-height:0!important;border-radius:50%!important;border-color:#806d3e!important;background:#101412!important;color:#f4df9d!important;font-size:21px!important;font-weight:900!important}.v16-life button::first-line{font-size:21px}.v16-life button small{display:block;font-size:10px;color:#f0ead8;margin-top:4px}
 .v16-life.is-no-assist,.v16-life[hidden],.v16-life[aria-hidden="true"]{display:none!important}
 .v16-life button{flex:1;min-height:44px;border-radius:12px}
 .v16-life button:disabled{opacity:.35}
@@ -41,8 +41,10 @@ const historyPanel=el('section','card hidden'); historyPanel.style.margin='14px 
 const weeklyPanel=el('section','card hidden'); weeklyPanel.style.margin='14px 0';
 hero.after(menu,map,historyPanel,weeklyPanel);
 const hub=$('fqpSeasonHub'); if(hub)$('stages').after(hub);
-const life=el('div','v16-life','<button data-l="half">حذف إجابتين</button><button data-l="swap">تغيير السؤال</button><button data-l="time">+15 ثانية</button>');
+const life=el('div','v16-life fqp-life-bar','<button data-l="half">✂️<small>50:50</small></button><button data-l="swap">⏭️<small>تخطي</small></button><button data-l="crowd">👥<small>الجمهور</small></button><button data-l="time">⏱️<small>وقت إضافي</small></button>');
 const noAssistBadge=el('span','new-tag hidden','قفل المساعدات');
+const hud=el('div','fqp-game-hud','<div class="fqp-game-stat"><span>🟢 <b id="fqpHudCorrect">0</b></span><span>🔴 <b id="fqpHudWrong">0</b></span></div><div class="fqp-timer-ring" id="fqpTimerRing"><b id="fqpHudTime">30</b><small>sec</small></div><div class="fqp-game-stat"><span>🪙 <b id="fqpHudCoins">0</b></span><span>▣ <b id="fqpHudScore">0</b></span></div>');
+$('game').insertBefore(hud,$('game').firstElementChild);
 $('roundLabel').after(noAssistBadge);
 const shots=el('div','v16-shots');
 $('answers').before(shots); $('answers').after(life);
@@ -89,6 +91,8 @@ menu.onclick=e=>{
   if(go==='weekly'){renderWeekly();weeklyPanel.classList.toggle('hidden');weeklyPanel.scrollIntoView({behavior:'smooth',block:'nearest'});}
 };
 const isNoAssistRound=()=>mode==='blitz' || /تحدي السرعة|بدون مساعدات/.test(($('roundLabel').textContent||'')+' '+($('hintBtn').textContent||''));
+const updateHud=()=>{const ring=$('fqpTimerRing');if($('fqpHudCorrect'))$('fqpHudCorrect').textContent=correct;if($('fqpHudWrong'))$('fqpHudWrong').textContent=Math.max(0,index+1-correct-(answered?0:1));if($('fqpHudTime'))$('fqpHudTime').textContent=$('time').textContent;if($('fqpHudCoins'))$('fqpHudCoins').textContent=load().coins||0;if($('fqpHudScore'))$('fqpHudScore').textContent=score;if(ring)ring.style.setProperty('--timer-pct',Math.max(0,Math.min(100,(Number($('time').textContent)||0)/(mode==='blitz'?10:30)*100))+'%');};
+const hudTimeObserver=new MutationObserver(updateHud);hudTimeObserver.observe($('time'),{childList:true,characterData:true,subtree:true});
 const lifeState=()=>{
   const noAssist=isNoAssistRound();
   const blocked=noAssist||mode==='pen'||secureMode;
@@ -121,7 +125,7 @@ showQuestion=function(){
   baseShow();
   if(mode==='pen'){seconds=8;$('time').textContent=seconds;$('roundLabel').textContent=`ضربة ${index+1} / 5`;}
   shots.textContent=mode==='pen'?[0,1,2,3,4].map(i=>kicks[i]||'⚪').join(''):'';
-  lifeState();
+  lifeState();updateHud();
 };
 life.addEventListener('click',e=>{
   if(isNoAssistRound()){e.preventDefault();e.stopImmediatePropagation();lifeState();return;}
@@ -129,6 +133,7 @@ life.addEventListener('click',e=>{
   const k=b.dataset.l, q=questions[index];
   if(k==='half')shuffle([...document.querySelectorAll('.answer')].filter(x=>+x.dataset.i!==q.k)).slice(0,2).forEach(x=>{x.disabled=true;x.style.visibility='hidden';});
   if(k==='time'){seconds+=15;$('time').textContent=seconds;document.querySelector('.timer').classList.remove('danger');}
+  if(k==='crowd'){if(localStorage.getItem('fqp-crowd')!=='off')playSound('crowd');const q=questions[index],correctPct=48+Math.floor(Math.random()*35),rest=100-correctPct,other=[Math.floor(rest*.38),Math.floor(rest*.32),0];other[2]=rest-other[0]-other[1];let vals=[],oi=0;for(let n=0;n<4;n++)vals.push(n===q.k?correctPct:other[oi++]);$('feedback').textContent='تصويت الجمهور: '+vals.map((v,i)=>String.fromCharCode(65+i)+' '+v+'%').join(' · ');$('feedback').style.color='#e5c76b';used[k]=true;lifeState();return;}
   if(k==='swap'){
     const next=shuffle(BANK.filter(x=>x.d===q.d&&!questions.includes(x)))[0];
     if(!next)return;
@@ -141,6 +146,8 @@ choose=function(i){
   if(secureMode||answered)return baseChoose(i);
   const q=questions[index];
   baseChoose(i);
+  if(localStorage.getItem('fqp-vibration')!=='off'&&navigator.vibrate)navigator.vibrate(i===q.k?[35,25,45]:70);
+  updateHud();
   const d=load(), wrong=new Set(d.wrong||[]);
   i===q.k?wrong.delete(q.q):wrong.add(q.q);
   d.wrong=[...wrong];save(d);
@@ -152,6 +159,7 @@ choose=function(i){
   lifeState();
 };
 const baseFinish=finish;
+const baseNext=next;next=function(){baseNext();setTimeout(updateHud,0);};
 finish=function(){
   const stage=currentStage, ratio=correct/questions.length;
   const finishedMode=mode, finishedCorrect=correct, finishedTotal=questions.length, finishedScore=score;
