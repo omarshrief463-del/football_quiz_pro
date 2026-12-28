@@ -535,6 +535,31 @@ body{scroll-padding-bottom:100px}
 </style>
 
 
+<style id="fqp-v2302-settings-fix">
+/* Fix settings controls against the global commercial-panel input rules. */
+#commercialPanel:has(.fqp-gold-settings){inset:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 8px)!important;max-width:390px!important;padding:12px!important;display:flex;align-items:stretch;justify-content:flex-start;}
+#commercialPanel:has(.fqp-gold-settings) .commercial-panel{width:100%;min-height:0!important;height:auto;display:block!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;}
+.fqp-gold-settings{max-width:340px;gap:10px;padding:0 0 4px;}
+.fqp-gold-settings-title{position:sticky;top:0;z-index:2;padding:9px 12px;font-size:20px;background:linear-gradient(120deg,#172d45,#102033);}
+.fqp-gold-row{min-height:62px;padding:10px 14px;font-size:16px;}
+#commercialPanel .fqp-gold-row input[type="checkbox"]{appearance:none!important;-webkit-appearance:none!important;display:block!important;box-sizing:border-box!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:27px!important;min-height:27px!important;margin:0!important;padding:0!important;border:1px solid #79683f!important;border-radius:999px!important;background:#3b3b37!important;position:relative!important;flex:0 0 48px!important;box-shadow:inset 0 1px 3px #0008!important;cursor:pointer!important;}
+#commercialPanel .fqp-gold-row input[type="checkbox"]::after{content:"";position:absolute;width:19px;height:19px;top:3px;left:3px;border-radius:50%;background:#e0c16a;box-shadow:0 1px 4px #0007;transition:transform .18s ease,background .18s ease;}
+#commercialPanel .fqp-gold-row input[type="checkbox"]:checked{background:#1d756f!important;border-color:#55d8ca!important;}
+#commercialPanel .fqp-gold-row input[type="checkbox"]:checked::after{transform:translateX(21px);background:#63e4d4;}
+.fqp-settings-extra{gap:12px;padding:13px;margin-top:2px;}
+#commercialPanel .fqp-settings-extra>label:first-child{align-items:center;min-height:42px;font-weight:800;color:#f5f1e7;}
+#commercialPanel .fqp-settings-extra select{width:auto!important;min-width:112px;min-height:40px;margin:0!important;padding:7px 10px!important;font-size:14px;}
+#commercialPanel .fqp-settings-extra .fqp-setting-mini{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:7px 9px;border:1px solid #29465b;border-radius:11px;background:#14263a;color:#d5e2e8;font-size:13px;}
+#commercialPanel .fqp-settings-extra .fqp-setting-mini input[type="checkbox"]{appearance:none!important;-webkit-appearance:none!important;width:22px!important;min-width:22px!important;height:22px!important;min-height:22px!important;margin:0!important;padding:0!important;border:1px solid #6e7e86!important;border-radius:6px!important;background:#17283b!important;}
+#commercialPanel .fqp-settings-extra .fqp-setting-mini input[type="checkbox"]:checked{background:#57d9cb!important;border-color:#57d9cb!important;}
+#commercialPanel .fqp-settings-extra .fqp-setting-mini input[type="checkbox"]:checked::after{content:"✓";display:grid;place-items:center;color:#09202b;font-size:16px;font-weight:900;line-height:20px;}
+.fqp-settings-buttons{grid-template-columns:1fr 1fr;gap:8px;}
+.fqp-settings-buttons .btn{min-height:44px!important;white-space:normal;line-height:1.4;}
+#fqpSettingsStatus{text-align:center;margin:4px 0 0;color:#a9c3d0;font-size:12px;}
+.fqp-gold-done{position:sticky;bottom:0;z-index:2;min-height:48px;margin-top:2px;background:linear-gradient(120deg,#1a354b,#102033);box-shadow:0 -8px 16px #09132155;}
+@media(max-width:380px){#commercialPanel:has(.fqp-gold-settings){inset:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)!important;padding:9px!important}.fqp-gold-settings{gap:8px}.fqp-gold-row{min-height:56px;font-size:15px}.fqp-settings-buttons{grid-template-columns:1fr 1fr}.fqp-settings-buttons .btn{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#commercialPanel .fqp-gold-row input:after{transition:none!important}}
+</style>
 <style id="fqp-v2301-polish">
 /* Unified Football Quiz Pro navy / teal / gold identity */
 #stages .stage-group:nth-of-type(1){--stage-accent:#5ed8c8;--stage-bg:#142c3b}
@@ -563,7 +588,7 @@ body{scroll-padding-bottom:100px}
 </style>
 
 </head>
-<body><div id="fqp-intro" role="dialog" aria-label="مرحباً بك في Football Quiz Pro"><div class="intro-card"><img src="logo.svg?v=23.0.1" alt="شعار Football Quiz Pro"><h1>FOOTBALL <b>QUIZ PRO</b></h1><p>استعد للتحدي… واثبت إنك أسطورة الكرة</p><div class="intro-features"><span>⚽ 700 سؤال</span><span>🏆 30 مرحلة</span><span>🎯 تحديات يومية</span></div><button id="fqpIntroEnter" type="button">ابدأ التحدي</button><div class="intro-line"><i></i></div></div></div><main class="app">
+<body><div id="fqp-intro" role="dialog" aria-label="مرحباً بك في Football Quiz Pro"><div class="intro-card"><img src="logo.svg?v=23.0.2" alt="شعار Football Quiz Pro"><h1>FOOTBALL <b>QUIZ PRO</b></h1><p>استعد للتحدي… واثبت إنك أسطورة الكرة</p><div class="intro-features"><span>⚽ 700 سؤال</span><span>🏆 30 مرحلة</span><span>🎯 تحديات يومية</span></div><button id="fqpIntroEnter" type="button">ابدأ التحدي</button><div class="intro-line"><i></i></div></div></div><main class="app">
 <header class="top"><div class="brand"><img class="brand-mark" src="logo.svg?v=21.0.3" alt="Football Quiz Pro" style="border-radius:22%"><span>FOOTBALL <b>QUIZ PRO</b><small class="brand-ar">تحدي كرة القدم</small></span></div><div class="top-actions"><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 الصوت يعمل</button></div></header>
 <section id="home">
 <div class="hero"><div class="eyebrow">تحدّى معلوماتك الكروية</div><h1>هل أنت أسطورة الكرة؟</h1><p>700 سؤال قابل للعب موزعة على 30 مرحلة تصاعدية، بالإضافة إلى بنك تحديات وغرف أصدقاء، لتختبر ذاكرتك وفهمك للعبة.</p><div class="hero-actions"><button class="btn" id="quickStart">ابدأ اللعب <span aria-hidden="true">←</span></button></div><div class="hero-sub"><button class="btn secondary" type="button" data-go="dailyBtn">🎯 تحدي اليوم</button><button class="btn secondary" type="button" data-go="friendRoomsBtn">👥 العب مع أصدقائك</button><button class="btn secondary" type="button" id="blitzStart">⚡ تحدي السرعة</button></div></div>
@@ -666,7 +691,7 @@ body{scroll-padding-bottom:100px}
 <button class="btn hidden" id="next">السؤال التالي ←</button>
 </section>
 <section id="result" class="card hidden result"><div class="big" id="resultEmoji">🏆</div><h2 id="resultTitle">أحسنت!</h2><p id="resultText" class="muted"></p><div class="stats"><div class="stat"><strong id="roundCorrect">0</strong><small>إجابات صحيحة</small></div><div class="stat"><strong id="roundPoints">0</strong><small>نقطة</small></div><div class="stat"><strong id="roundPercent">0%</strong><small>الدقة</small></div></div><button class="btn" id="shareResult" type="button" style="margin-inline-end:8px">شارك نتيجتك</button><button class="btn" id="backHome">العودة للرئيسية</button></section>
-<div class="foot">Football Quiz Pro v23.0.1 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
+<div class="foot">Football Quiz Pro v23.0.2 · منتج مستقل غير تابع لأي نادٍ أو اتحاد كروي. <span class="legal-links"><button id="privacyBtn">الخصوصية</button> · <button id="termsBtn">الشروط</button> · <button id="aboutBtn">عن المشروع</button> · <button id="installBtn" class="hidden">تثبيت التطبيق</button></span></div>
 <div id="consentBanner" class="consent-banner hidden"><span>نحفظ تقدمك على هذا الجهاز، وعند تسجيل الدخول تتم مزامنته مع الخادم. لا يظهر اسمك في الترتيب العام إلا إذا فعّلت المشاركة بنفسك.</span><button class="btn" id="acceptConsent">موافق</button></div></main>
 <script>
 const BANK = [
@@ -1096,7 +1121,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     const notice=document.getElementById('fqpUpdateNotice');
     const showNotice=()=>notice?.classList.add('show');
     const hideNotice=()=>notice?.classList.remove('show');
-    const APP_UI_VERSION='23.0.1';
+    const APP_UI_VERSION='23.0.2';
     let registration=null, refreshing=false;
     const updateButton=document.getElementById('fqpManualUpdateBtn');
     const setUpdateStatus=(message)=>{
@@ -1119,7 +1144,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     });
     const activateUpdate=async()=>{
       if(!registration)registration=await navigator.serviceWorker.getRegistration();
-      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=23.0.1',{updateViaCache:'none'});
+      if(!registration)registration=await navigator.serviceWorker.register('./sw.js?build=23.0.2',{updateViaCache:'none'});
       await registration.update();
       if(registration.installing)await waitForWorker(registration.installing);
       const waiting=registration.waiting;
@@ -1154,7 +1179,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     };
     updateButton?.addEventListener('click',()=>window.fqpManualUpdateCheck());
     try{
-      registration=await navigator.serviceWorker.register('./sw.js?build=23.0.1',{updateViaCache:'none'});
+      registration=await navigator.serviceWorker.register('./sw.js?build=23.0.2',{updateViaCache:'none'});
       if(registration.waiting && navigator.serviceWorker.controller) showNotice();
       registration.addEventListener('updatefound',()=>{
         const worker=registration.installing;
@@ -1250,8 +1275,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     <label class="fqp-gold-row"><span>الصوت</span><input id="fqpPrefSound" type="checkbox" ${sound?'checked':''}></label>
     <label class="fqp-gold-row"><span>الاهتزاز</span><input id="fqpPrefVibration" type="checkbox" ${vibration?'checked':''}></label>
     <label class="fqp-gold-row"><span>صوت الجماهير</span><input id="fqpPrefCrowd" type="checkbox" ${crowd?'checked':''}></label>
-    <button class="fqp-gold-done" id="fqpSettingsDone" type="button">حسناً</button>
-    <div class="fqp-settings-extra"><label>حجم النص <select id="fqpPrefText"><option value="small" ${size==='small'?'selected':''}>صغير</option><option value="normal" ${size==='normal'?'selected':''}>متوسط</option><option value="large" ${size==='large'?'selected':''}>كبير</option></select></label><label class="fqp-setting-mini"><input id="fqpPrefMotion" type="checkbox" ${motion?'checked':''}> تقليل الحركة</label><label class="fqp-setting-mini"><input id="fqpPrefCompact" type="checkbox" ${compact?'checked':''}> واجهة مختصرة</label><div class="fqp-settings-buttons"><button class="btn secondary" id="fqpSettingsUpdate">🔄 التحقق من التحديث</button><button class="btn secondary" id="fqpSettingsReset">استعادة الإعدادات</button></div><p id="fqpSettingsStatus" aria-live="polite">الإصدار الحالي 23.0.1</p></div></div>`);
+    <div class="fqp-settings-extra"><label>حجم النص <select id="fqpPrefText"><option value="small" ${size==='small'?'selected':''}>صغير</option><option value="normal" ${size==='normal'?'selected':''}>متوسط</option><option value="large" ${size==='large'?'selected':''}>كبير</option></select></label><label class="fqp-setting-mini"><span>تقليل الحركة</span><input id="fqpPrefMotion" type="checkbox" ${motion?'checked':''}></label><label class="fqp-setting-mini"><span>واجهة مختصرة</span><input id="fqpPrefCompact" type="checkbox" ${compact?'checked':''}></label><div class="fqp-settings-buttons"><button class="btn secondary" id="fqpSettingsUpdate">🔄 التحقق من التحديث</button><button class="btn secondary" id="fqpSettingsReset">استعادة الإعدادات</button></div><p id="fqpSettingsStatus" aria-live="polite">الإصدار الحالي 23.0.2</p></div>
+    <button class="fqp-gold-done" id="fqpSettingsDone" type="button">حسناً</button></div>`);
    const status=$('fqpSettingsStatus');
    $('fqpPrefSound').onchange=e=>{const desired=e.target.checked;const current=localStorage.getItem('fqp-sound')!=='off';if(desired!==current)$('soundToggle')?.click();};
    $('fqpPrefVibration').onchange=e=>localStorage.setItem('fqp-vibration',e.target.checked?'on':'off');
@@ -1378,6 +1403,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  const showNotes=()=>{
   if(!panel)return;
   const releases=[
+    {version:'23.0.2',date:'إصلاح واجهة الإعدادات',tag:'SETTINGS FIX',title:'مفاتيح سليمة وتوزيع مضبوط للإعدادات',items:['إصلاح تعارض قواعد CSS العامة مع مفاتيح الصوت والاهتزاز وصوت الجماهير حتى تظهر كمفاتيح تشغيل واضحة وليست دوائر مشوهة.','إصلاح مربعات تقليل الحركة والواجهة المختصرة ومنع تمددها بعرض النافذة.','نقل زر حسناً إلى أسفل الإعدادات، وضبط ارتفاع النافذة والمسافات والتمرير على الهاتف.']},
     {version:'23.0.1',date:'إعادة تصميم شاملة',tag:'PRO REDESIGN',title:'هوية بصرية موحدة وتجربة دخول جديدة',items:['حذف روابط الألعاب الأخرى وتقييم التطبيق من الإعدادات، مع تصغير نافذة الإعدادات وتحسين توزيع عناصرها.','توحيد ألوان الإعدادات والمراحل واللعب على الكحلي والتركواز والذهبي.','إضافة شاشة دخول افتتاحية متحركة قصيرة قابلة للتجاوز ولا تعطل فتح اللعبة.','جعل كل مساعدة مدفوعة مباشرة من رصيد العملات: 10 عملات لكل استخدام، مع خصم من الخادم للحسابات المسجلة.','تحسين عرض المحفظة وتوضيح سعر كل مساعدة قبل استخدامها.']},
     {version:'22.4.0',date:'واجهة الإعدادات واللعب',tag:'GOLD GAME UI',title:'إعدادات ذهبية وتجربة أسئلة تفاعلية جديدة',items:[
       'إعادة تصميم شاشة الإعدادات بواجهة سوداء وذهبية مع مفاتيح الصوت والاهتزاز ومؤثرات الجمهور.',
@@ -1415,7 +1441,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
       'الإبقاء على غرف الأصدقاء وبطولة الأسبوع وضربات الترجيح وباقي أوضاع اللعب.'
     ]}
   ];
-  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 23.0.1</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
+  panel.innerHTML='<div class="commercial-panel" dir="rtl"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">FOOTBALL QUIZ PRO</span><h3 style="margin:5px 0">🆕 إيه الجديد في التحديثات؟</h3><p class="muted">أهم ما تم تغييره في آخر إصدار.</p></div><span class="pill">الإصدار الحالي 23.0.2</span></div><div class="fqp-release-list" style="margin-top:14px">'+releases.map((r,i)=>'<article class="admin-note" style="text-align:right;width:100%;min-width:0;box-sizing:border-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>الإصدار '+r.version+'</b><small class="muted">'+r.date+'</small></div><h4 style="margin:9px 0">'+r.title+(r.tag?' <span class="pill">'+r.tag+'</span>':'')+'</h4><ul style="padding-right:20px;margin:8px 0">'+r.items.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul></article>').join('')+'</div><button class="btn secondary" id="fqpCloseChangelog" type="button" style="margin-top:12px">إغلاق</button></div>';
   panel.classList.remove('hidden');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
   document.getElementById('fqpCloseChangelog')?.addEventListener('click',()=>panel.classList.add('hidden'));
  };
@@ -1488,7 +1514,7 @@ document.getElementById('shareResult').addEventListener('click',async e=>{
   catch(err){ if(err.name!=='AbortError') b.textContent='تعذرت المشاركة'; }
 });
 </script>
-<script src="v17.js?v=23.0.1"></script>
+<script src="v17.js?v=23.0.2"></script>
 
 <script>
 // v18.2.0 · Purchase history and account wallet visibility.

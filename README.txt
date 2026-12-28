@@ -582,3 +582,7 @@ Football Quiz Pro 23.0.1
 - Refined compact settings layout; removed sharing shortcut from settings to keep controls focused on in-app preferences.
 - Enhanced intro screen with app-native feature highlights and improved logo presentation.
 - Updated application and service-worker cache version.
+
+
+Football Quiz Pro 23.0.2
+إصلاح واجهة الإعدادات: مفاتيح تشغيل سليمة، مربعات تفضيلات مضبوطة، وزر إغلاق أسفل النافذة.
